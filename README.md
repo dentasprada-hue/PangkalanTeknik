@@ -49,7 +49,7 @@ Project yang dipakai: `https://fnjtlujdqatbyxckfysh.supabase.co`.
 Alur akun:
 
 1. Klik **Masuk / Daftar** di header (atau saat checkout) untuk buat akun.
-2. Setelah masuk, buka **Alamat Pengiriman**, tekan **Gunakan Lokasi Saya**, lalu isi detail alamat (nomor rumah/patokan). Kota, provinsi, dan kode pos akan diisi otomatis tapi tetap bisa diubah.
+2. Setelah masuk, buka **Alamat Pengiriman**, tekan **Gunakan Lokasi Saya**, lalu isi detail alamat (nomor rumah/patokan). Kelurahan, kota, dan provinsi diisi otomatis; kode pos diisi jika tersedia. Semua tetap bisa diubah manual.
 3. Keranjang dan pesanan tersimpan per akun, tidak campur dengan akun lain.
 
 ## Cara kerja fitur lacak paket
