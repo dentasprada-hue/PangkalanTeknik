@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { MapPin, Package, ReceiptText, Search, ShoppingCart, Wrench } from 'lucide-react'
+import { MapPin, ReceiptText, Search, ShoppingCart, Wrench } from 'lucide-react'
 
 export default function Header({ query, onSearch, page, onNavigate, cartCount, onCart }) {
   const [value, setValue] = useState(query)
@@ -12,11 +12,6 @@ export default function Header({ query, onSearch, page, onNavigate, cartCount, o
 
   return (
     <header className="site-header">
-      <div className="announcement">
-        <span><Wrench size={13} /> Sparepart bus &amp; truk original, harga bersahabat</span>
-        <span className="announcement-right"><Package size={13} /> Gratis ongkir Jabodetabek min. Rp500.000</span>
-      </div>
-
       <div className="header-main container">
         <button className="brand" onClick={() => onNavigate('home')} aria-label="Beranda Pangkalan Teknik">
           <span className="brand-mark"><Wrench size={22} strokeWidth={2.2} /></span>

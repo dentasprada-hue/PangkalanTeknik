@@ -1,6 +1,6 @@
 # Pangkalan Teknik — E-Commerce Sparepart Bus
 
-Website jualan sparepart bus & truk untuk usaha **Pangkalan Teknik**. Tampilan dan alurnya dibuat menyerupai Shopee (warna oranye, pencarian, keranjang, checkout, pesanan, dan lacak paket), dengan UI yang simpel dan responsif di HP.
+Website jualan sparepart bus & truk untuk usaha **Pangkalan Teknik**. Alurnya terinspirasi marketplace (pencarian, keranjang, checkout, pesanan, dan lacak paket), dengan tema warna biru, UI simpel, dan responsif di HP.
 
 ## Fitur
 
@@ -8,7 +8,7 @@ Website jualan sparepart bus & truk untuk usaha **Pangkalan Teknik**. Tampilan d
 - 🛒 **Keranjang**: tambah/kurangi/hapus item, subtitle otomatis.
 - 💳 **Checkout**: form alamat, pilih ekspedisi (JNE / J&T / SiCepat), pilih pembayaran (Transfer, QRIS, COD).
 - 📦 **Pesanan Saya**: riwayat pesanan yang tersimpan di browser (`localStorage`).
-- 📍 **Lacak Paket**: input resi/ID pesanan, timeline perjalanan paket mirip Shopee, progress bar, dan tombol **Simulasikan Update Status**.
+- 📍 **Lacak Paket**: input resi/ID pesanan, timeline perjalanan paket, progress bar, dan tombol **Simulasikan Update Status**.
 - 📱 **Responsif**: navigasi bawah khusus mobile, grid produk 2 kolom di HP, tanpa horizontal scroll/swipe.
 - 🖼️ **Foto produk asli**: 10 foto stok disimpan lokal di `public/images/` (kredit ada di [`docs/PHOTO-CREDITS.md`](docs/PHOTO-CREDITS.md)).
 - 🔧 **Ikon SVG**: semua ikon UI memakai `lucide-react`, bukan emoji.
@@ -51,7 +51,7 @@ Detail riset API tracking asli (dan alasan kenapa tetap pakai simulasi) ada di [
 ```text
 src/
   App.jsx                 # state utama: keranjang, pesanan, navigasi
-  styles.css              # seluruh styling (tema oranye ala Shopee)
+  styles.css              # seluruh styling (tema biru)
   data/products.js        # 10 produk + helper path foto lokal
   services/trackingApi.js # API lacak paket (simulasi, siap diganti API asli)
   utils/format.js         # format rupiah, tanggal, ID & resi

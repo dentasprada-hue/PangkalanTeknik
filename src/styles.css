@@ -1,7 +1,7 @@
 :root {
-  --orange: #ee4d2d;
-  --orange-dark: #d73211;
-  --orange-light: #fff1ec;
+  --primary: #2563eb;
+  --primary-dark: #1d4ed8;
+  --primary-light: #eff6ff;
   --green: #26aa99;
   --text: #222222;
   --muted: #757575;
@@ -25,12 +25,10 @@ body,
 
 html {
   scroll-behavior: smooth;
-  overflow-x: hidden;
 }
 
 body {
   margin: 0;
-  overflow-x: hidden;
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
   color: var(--text);
   background: var(--bg);
@@ -83,31 +81,15 @@ p {
 
 /* ---------- Header ---------- */
 
-.site-header {
+.sticky-top {
   position: sticky;
   top: 0;
   z-index: 50;
+}
+
+.site-header {
   background: var(--white);
   box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
-}
-
-.announcement {
-  background: linear-gradient(90deg, #f64f2d, #f77b3c);
-  color: white;
-  font-size: 12px;
-  padding: 6px max(16px, calc((100vw - 1200px) / 2));
-  display: flex;
-  justify-content: space-between;
-  gap: 12px;
-}
-
-.announcement span {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  min-width: 0;
-  line-height: 1.4;
-  overflow-wrap: anywhere;
 }
 
 .header-main {
@@ -135,7 +117,7 @@ p {
   display: grid;
   place-items: center;
   color: white;
-  background: var(--orange);
+  background: var(--primary);
   border-radius: 10px;
   flex: none;
 }
@@ -149,7 +131,7 @@ p {
 
 .brand-text strong {
   font-size: 19px;
-  color: var(--orange);
+  color: var(--primary);
   letter-spacing: -0.4px;
 }
 
@@ -160,7 +142,7 @@ p {
 
 .search-box {
   display: flex;
-  border: 1.5px solid var(--orange);
+  border: 1.5px solid var(--primary);
   border-radius: 4px;
   overflow: hidden;
   height: 40px;
@@ -178,14 +160,14 @@ p {
 .search-box button {
   width: 56px;
   border: 0;
-  background: var(--orange);
+  background: var(--primary);
   color: white;
   display: grid;
   place-items: center;
 }
 
 .search-box button:hover {
-  background: var(--orange-dark);
+  background: var(--primary-dark);
 }
 
 .header-actions {
@@ -208,7 +190,7 @@ p {
 
 .header-link:hover,
 .header-link.active {
-  color: var(--orange);
+  color: var(--primary);
 }
 
 .cart-button {
@@ -220,7 +202,7 @@ p {
 }
 
 .cart-button:hover {
-  color: var(--orange);
+  color: var(--primary);
 }
 
 .cart-count,
@@ -232,7 +214,7 @@ p {
   height: 18px;
   padding: 0 4px;
   border-radius: 9px;
-  background: var(--orange);
+  background: var(--primary);
   color: white;
   font-size: 11px;
   font-style: normal;
@@ -245,13 +227,14 @@ p {
 .category-bar {
   background: white;
   border-bottom: 1px solid var(--border);
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
 }
 
 .category-inner {
   display: flex;
   gap: 8px;
   overflow-x: auto;
-  padding: 10px 0;
+  padding: 12px 0;
   scrollbar-width: none;
 }
 
@@ -264,12 +247,14 @@ p {
   background: white;
   color: #555;
   border-radius: 20px;
-  padding: 7px 16px;
+  padding: 8px 18px;
   white-space: nowrap;
   display: flex;
   align-items: center;
   gap: 7px;
   font-size: 13px;
+  font-weight: 500;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
 }
 
 .category-pill svg {
@@ -278,9 +263,9 @@ p {
 
 .category-pill:hover,
 .category-pill.active {
-  background: var(--orange-light);
-  border-color: var(--orange);
-  color: var(--orange);
+  background: var(--primary-light);
+  border-color: var(--primary);
+  color: var(--primary);
 }
 
 /* ---------- Hero ---------- */
@@ -332,14 +317,14 @@ p {
 .hero-cta {
   border: 0;
   background: white;
-  color: var(--orange);
+  color: var(--primary);
   font-weight: 700;
   border-radius: 4px;
   padding: 11px 22px;
 }
 
 .hero-cta:hover {
-  background: #fff3ee;
+  background: var(--primary-light);
 }
 
 .hero-art {
@@ -401,7 +386,7 @@ p {
 }
 
 .highlight-icon {
-  color: var(--orange);
+  color: var(--primary);
   flex: none;
 }
 
@@ -423,6 +408,10 @@ p {
 }
 
 /* ---------- Products ---------- */
+
+#produk {
+  scroll-margin-top: 140px;
+}
 
 .products-section {
   margin-top: 28px;
@@ -505,7 +494,7 @@ p {
   position: absolute;
   top: 0;
   left: 0;
-  background: var(--orange);
+  background: var(--primary);
   color: white;
   font-size: 10px;
   font-weight: 700;
@@ -517,8 +506,8 @@ p {
   position: absolute;
   bottom: 0;
   left: 0;
-  background: #ffd333;
-  color: #d73211;
+  background: var(--primary-dark);
+  color: var(--white);
   padding: 3px 8px;
   display: flex;
   align-items: baseline;
@@ -559,7 +548,7 @@ p {
 }
 
 .product-price strong {
-  color: var(--orange);
+  color: var(--primary);
   font-size: 16px;
 }
 
@@ -600,8 +589,8 @@ p {
   width: 30px;
   height: 30px;
   border-radius: 50%;
-  border: 1px solid var(--orange);
-  color: var(--orange);
+  border: 1px solid var(--primary);
+  color: var(--primary);
   background: white;
   display: grid;
   place-items: center;
@@ -609,7 +598,7 @@ p {
 }
 
 .add-button:hover {
-  background: var(--orange);
+  background: var(--primary);
   color: white;
 }
 
@@ -658,26 +647,26 @@ p {
   padding: 11px 18px;
   font-weight: 600;
   font-size: 13px;
-  border: 1px solid var(--orange);
+  border: 1px solid var(--primary);
   transition: background 0.15s ease;
 }
 
 .btn-primary {
-  background: var(--orange);
+  background: var(--primary);
   color: white;
 }
 
 .btn-primary:hover {
-  background: var(--orange-dark);
+  background: var(--primary-dark);
 }
 
 .btn-outline {
   background: white;
-  color: var(--orange);
+  color: var(--primary);
 }
 
 .btn-outline:hover {
-  background: var(--orange-light);
+  background: var(--primary-light);
 }
 
 .btn-primary.full,
@@ -718,7 +707,7 @@ p {
   gap: 6px;
   border: 0;
   background: none;
-  color: var(--orange);
+  color: var(--primary);
   padding: 0;
   margin-bottom: 12px;
   font-weight: 600;
@@ -743,7 +732,7 @@ p {
 }
 
 .form-error {
-  color: #d73211;
+  color: #dc2626;
   font-size: 12px;
   margin: 10px 0;
   overflow-wrap: anywhere;
@@ -872,7 +861,7 @@ p {
 }
 
 .cart-item-info strong {
-  color: var(--orange);
+  color: var(--primary);
 }
 
 .remove-item {
@@ -904,8 +893,8 @@ p {
 }
 
 .qty-control button:hover {
-  background: var(--orange-light);
-  color: var(--orange);
+  background: var(--primary-light);
+  color: var(--primary);
 }
 
 .qty-control span {
@@ -936,7 +925,7 @@ p {
 }
 
 .subtotal-row strong {
-  color: var(--orange);
+  color: var(--primary);
   font-size: 19px;
 }
 
@@ -992,7 +981,7 @@ p {
   position: absolute;
   top: 16px;
   left: 16px;
-  background: var(--orange);
+  background: var(--primary);
   color: white;
   padding: 5px 10px;
   border-radius: 4px;
@@ -1005,7 +994,7 @@ p {
 }
 
 .detail-category {
-  color: var(--orange);
+  color: var(--primary);
   font-size: 12px;
   font-weight: 700;
   text-transform: uppercase;
@@ -1029,7 +1018,7 @@ p {
 }
 
 .detail-price {
-  color: var(--orange);
+  color: var(--primary);
   font-size: 28px;
   font-weight: 700;
 }
@@ -1112,7 +1101,7 @@ p {
 .form-grid input:focus,
 .form-grid textarea:focus,
 .track-input input:focus {
-  border-color: var(--orange);
+  border-color: var(--primary);
 }
 
 .option-list {
@@ -1133,12 +1122,12 @@ p {
 }
 
 .option-item.selected {
-  border-color: var(--orange);
-  background: var(--orange-light);
+  border-color: var(--primary);
+  background: var(--primary-light);
 }
 
 .option-item input {
-  accent-color: var(--orange);
+  accent-color: var(--primary);
 }
 
 .option-name {
@@ -1153,7 +1142,7 @@ p {
 }
 
 .option-item strong {
-  color: var(--orange);
+  color: var(--primary);
 }
 
 .summary-panel {
@@ -1210,7 +1199,7 @@ p {
 }
 
 .summary-total strong {
-  color: var(--orange);
+  color: var(--primary);
   font-size: 20px;
 }
 
@@ -1243,7 +1232,7 @@ p {
   align-items: center;
   gap: 5px;
   font-weight: 700;
-  color: var(--orange);
+  color: var(--primary);
   margin-right: 12px;
 }
 
@@ -1266,7 +1255,7 @@ p {
 
 .status-0 { background: #f0f0f0; color: #666; }
 .status-1 { background: #e8f0fe; color: #1967d2; }
-.status-2 { background: #fff2e0; color: #e37400; }
+.status-2 { background: #dbeafe; color: #1d4ed8; }
 .status-3 { background: #f0e8ff; color: #7b3fbf; }
 .status-4 { background: #e3f6ee; color: #1b8a68; }
 
@@ -1325,7 +1314,7 @@ p {
 }
 
 .order-info .price {
-  color: var(--orange);
+  color: var(--primary);
   font-size: 16px;
 }
 
@@ -1345,7 +1334,7 @@ p {
 }
 
 .track-input > svg {
-  color: var(--orange);
+  color: var(--primary);
   flex: none;
 }
 
@@ -1365,9 +1354,9 @@ p {
 }
 
 .recent-resi button {
-  border: 1px dashed var(--orange);
-  background: var(--orange-light);
-  color: var(--orange);
+  border: 1px dashed var(--primary);
+  background: var(--primary-light);
+  color: var(--primary);
   border-radius: 4px;
   padding: 4px 10px;
   font-size: 11px;
@@ -1428,7 +1417,7 @@ p {
 }
 
 .route-arrow {
-  color: var(--orange);
+  color: var(--primary);
   flex: none;
 }
 
@@ -1451,7 +1440,7 @@ p {
 .stepper-line span {
   display: block;
   height: 100%;
-  background: var(--orange);
+  background: var(--primary);
   transition: width 0.4s ease;
 }
 
@@ -1480,8 +1469,8 @@ p {
 }
 
 .step.done .step-dot {
-  background: var(--orange);
-  border-color: var(--orange);
+  background: var(--primary);
+  border-color: var(--primary);
   color: white;
 }
 
@@ -1531,8 +1520,8 @@ p {
 }
 
 .timeline-item.latest .timeline-dot {
-  background: var(--orange);
-  box-shadow: 0 0 0 3px var(--orange-light);
+  background: var(--primary);
+  box-shadow: 0 0 0 3px var(--primary-light);
 }
 
 .timeline-item strong {
@@ -1540,7 +1529,7 @@ p {
 }
 
 .timeline-item.latest strong {
-  color: var(--orange);
+  color: var(--primary);
 }
 
 .timeline-item p {
@@ -1590,7 +1579,7 @@ p {
   display: flex;
   align-items: center;
   gap: 8px;
-  color: var(--orange);
+  color: var(--primary);
   font-size: 18px;
   margin-bottom: 8px;
 }
@@ -1632,7 +1621,7 @@ p {
 }
 
 .footer-grid button:hover {
-  color: var(--orange);
+  color: var(--primary);
 }
 
 .footer-bottom {
@@ -1707,15 +1696,6 @@ p {
     overflow-x: visible;
   }
 
-  .announcement {
-    justify-content: center;
-    font-size: 10px;
-  }
-
-  .announcement-right {
-    display: none;
-  }
-
   .header-main {
     grid-template-columns: 1fr auto;
     grid-template-areas:
@@ -1753,6 +1733,8 @@ p {
   .section-heading h2 { font-size: 17px; }
   .sort-control { font-size: 11px; }
   .sort-control select { padding: 6px; font-size: 11px; }
+
+  #produk { scroll-margin-top: 220px; }
 
   .page-title { font-size: 20px; }
   .checkout-grid { grid-template-columns: 1fr; }
@@ -1804,7 +1786,7 @@ p {
   }
 
   .bottom-nav button.active {
-    color: var(--orange);
+    color: var(--primary);
   }
 
   .bottom-nav small { font-size: 10px; }

@@ -142,18 +142,20 @@ export default function App() {
 
   return (
     <div className="app-shell">
-      <Header
-        query={query}
-        onSearch={setQuery}
-        page={page}
-        onNavigate={navigate}
-        cartCount={cartCount}
-        onCart={() => setCartOpen(true)}
-      />
+      <div className="sticky-top">
+        <Header
+          query={query}
+          onSearch={setQuery}
+          page={page}
+          onNavigate={navigate}
+          cartCount={cartCount}
+          onCart={() => setCartOpen(true)}
+        />
+        {page === 'home' && <CategoryBar categories={categories} category={category} onChange={setCategory} />}
+      </div>
 
       {page === 'home' && (
         <>
-          <CategoryBar categories={categories} category={category} onChange={setCategory} />
           <Banner onAction={() => document.getElementById('produk')?.scrollIntoView({ behavior: 'smooth' })} />
           <div className="container highlights">
             <div className="highlight-item"><BadgeCheck className="highlight-icon" size={26} /><div><strong>100% Original</strong><small>Sparepart ber garansi</small></div></div>

@@ -8,7 +8,7 @@ const slides = [
     subtitle: 'Diskon sampai 25% untuk semua handle, spion, kursi & seatbelt.',
     action: 'Belanja Sekarang',
     Icon: BusFront,
-    bg: 'linear-gradient(120deg, #ff7337 0%, #ee4d2d 55%, #d73211 100%)',
+    bg: 'linear-gradient(120deg, #60a5fa 0%, #2563eb 55%, #1e3a8a 100%)',
   },
   {
     eyebrow: 'GRATIS ONGKIR',
@@ -16,7 +16,7 @@ const slides = [
     subtitle: 'Minimal belanja Rp500.000, ongkir ditanggung toko.',
     action: 'Lihat Promo',
     Icon: Package,
-    bg: 'linear-gradient(120deg, #ff9a44 0%, #f76b1c 55%, #e65100 100%)',
+    bg: 'linear-gradient(120deg, #38bdf8 0%, #0284c7 55%, #075985 100%)',
   },
   {
     eyebrow: 'LAKAC PAKET',
@@ -24,7 +24,7 @@ const slides = [
     subtitle: 'Cek posisi paketmu kapan saja lewat halaman Lacak Paket.',
     action: 'Lacak Sekarang',
     Icon: Truck,
-    bg: 'linear-gradient(120deg, #4facfe 0%, #2f80ed 55%, #1b57c2 100%)',
+    bg: 'linear-gradient(120deg, #93c5fd 0%, #3b82f6 55%, #1d4ed8 100%)',
   },
 ]
 
