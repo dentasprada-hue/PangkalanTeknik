@@ -1,4 +1,4 @@
-import { ActivityIndicator, StyleSheet, Text, View } from 'react-native'
+import { ActivityIndicator, Pressable, StyleSheet, Text, View } from 'react-native'
 import { Redirect, Stack, usePathname } from 'expo-router'
 import { StatusBar } from 'expo-status-bar'
 import { AuthProvider, useAuth } from '../src/context/AuthContext.jsx'
@@ -14,7 +14,7 @@ const ADMIN_ROUTES = [
 ]
 
 function RootNavigator() {
-  const { session, isAdmin, ready } = useAuth()
+  const { session, isAdmin, ready, error, signOut } = useAuth()
   const pathname = usePathname()
 
   if (!ready) {
@@ -22,6 +22,10 @@ function RootNavigator() {
       <View style={styles.loading}>
         <ActivityIndicator color={colors.primary} size="large" />
         <Text style={styles.loadingText}>Memuat akses admin...</Text>
+        {error ? <Text style={styles.loadingError}>{error}</Text> : null}
+        <Pressable style={styles.skipButton} onPress={() => signOut().catch(() => {})}>
+          <Text style={styles.skipText}>Buka halaman login</Text>
+        </Pressable>
       </View>
     )
   }
@@ -77,5 +81,23 @@ const styles = StyleSheet.create({
   loadingText: {
     color: colors.muted,
     fontSize: 14,
+  },
+  loadingError: {
+    color: colors.danger,
+    fontSize: 12,
+    textAlign: 'center',
+    paddingHorizontal: 32,
+  },
+  skipButton: {
+    marginTop: 8,
+    paddingHorizontal: 18,
+    paddingVertical: 10,
+    borderRadius: 12,
+    backgroundColor: colors.primarySoft,
+  },
+  skipText: {
+    color: colors.primaryDark,
+    fontSize: 13,
+    fontWeight: '700',
   },
 })

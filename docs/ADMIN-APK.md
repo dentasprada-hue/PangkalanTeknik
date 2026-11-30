@@ -24,6 +24,12 @@ Admin **hanya** ada di APK Expo. Website tetap menjadi aplikasi pelanggan.
    update public.profiles
       set role = 'admin', updated_at = now()
      where id in (select id from target);
+
+   -- Supaya APK langsung masuk tanpa menunggu pengecekan role ke server,
+   -- simpan juga role di JWT claim app_metadata.
+   update auth.users
+      set raw_app_meta_data = coalesce(raw_app_meta_data, '{}'::jsonb) || '{"role":"admin"}'::jsonb
+    where id in (select id from target);
    ```
 
 4. Jalankan APK dan masuk dengan akun tersebut. Akun bukan admin akan dibawa ke halaman **Akses Ditolak**.

@@ -1,5 +1,6 @@
 import AsyncStorage from '@react-native-async-storage/async-storage'
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react'
+import { tokenIsAdmin } from '../lib/jwt.js'
 import { supabase } from '../lib/supabase.js'
 
 const AuthContext = createContext(null)
@@ -27,6 +28,7 @@ export function AuthProvider({ children }) {
   const [isAdmin, setIsAdmin] = useState(false)
   const [ready, setReady] = useState(false)
   const [error, setError] = useState('')
+  const adminClaim = tokenIsAdmin(session?.access_token)
 
   useEffect(() => {
     let active = true
@@ -105,24 +107,23 @@ export function AuthProvider({ children }) {
       }
 
       let cachedAdmin = false
-      try {
-        cachedAdmin = (await AsyncStorage.getItem(ADMIN_CACHE_KEY)) === session.user.id
-      } catch {
-        // Abaikan bila storage tidak tersedia.
+      if (!adminClaim) {
+        try {
+          cachedAdmin = (await AsyncStorage.getItem(ADMIN_CACHE_KEY)) === session.user.id
+        } catch {
+          // Abaikan bila storage tidak tersedia.
+        }
       }
 
-      if (cachedAdmin) {
-        // Pakai cache untuk tampil cepat, lalu validasi ulang ke server.
+      if (adminClaim || cachedAdmin) {
+        // Claim/cache langsung dipakai; validasi server jalan di background.
         if (active) {
           setIsAdmin(true)
           setError('')
           setReady(true)
         }
         loadRole(session.user.id).catch((err) => {
-          if (active) {
-            setIsAdmin(false)
-            setError(err.message || 'Akses admin tidak valid.')
-          }
+          if (active) setError(err.message || 'Validasi admin gagal.')
         })
         return
       }
@@ -144,7 +145,7 @@ export function AuthProvider({ children }) {
     return () => {
       active = false
     }
-  }, [session?.user?.id, loadRole])
+  }, [session?.user?.id, adminClaim, loadRole])
 
   const refresh = useCallback(async () => {
     if (!session?.user) return
