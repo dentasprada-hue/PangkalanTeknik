@@ -1,9 +1,33 @@
-import { MapPin, PackageOpen, Wrench } from 'lucide-react'
+import { LogIn, MapPin, PackageOpen, Wrench } from 'lucide-react'
 import { formatDate, formatPrice } from '../utils/format.js'
 import { getStage, stages } from '../services/trackingApi.js'
 import { productImage } from '../data/products.js'
 
-export default function Orders({ orders, onTrack, onShop }) {
+export default function Orders({ orders, loading, user, onTrack, onShop, onLogin }) {
+  if (!user) {
+    return (
+      <main className="container page">
+        <div className="empty-state big">
+          <LogIn className="empty-icon" size={48} strokeWidth={1.5} />
+          <h2>Masuk untuk melihat pesanan</h2>
+          <p>Pesanan kamu tersimpan di akun masing-masing dan tidak tercampur dengan akun lain.</p>
+          <button className="btn-primary" onClick={onLogin}>Masuk / Daftar</button>
+        </div>
+      </main>
+    )
+  }
+
+  if (loading) {
+    return (
+      <main className="container page">
+        <div className="empty-state big">
+          <PackageOpen className="empty-icon" size={48} strokeWidth={1.5} />
+          <h2>Memuat pesanan...</h2>
+        </div>
+      </main>
+    )
+  }
+
   if (orders.length === 0) {
     return (
       <main className="container page">
@@ -49,6 +73,7 @@ export default function Orders({ orders, onTrack, onShop }) {
                 <div className="order-info">
                   <span>Dibuat: {formatDate(order.createdAt)}</span>
                   <span>Resi: <strong>{order.resi}</strong> · {order.courier}</span>
+                  <span>Kirim ke: <strong>{order.customer.city || '-'}</strong></span>
                   <span>Total: <strong className="price">{formatPrice(order.total)}</strong></span>
                 </div>
                 <button className="btn-primary" onClick={() => onTrack(order.resi)}><MapPin size={15} /> Lacak Paket</button>

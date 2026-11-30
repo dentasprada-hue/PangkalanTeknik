@@ -37,11 +37,14 @@ export default function Tracking({ initialResi, orders, onAdvance, onShop }) {
 
   const advance = async () => {
     if (!result?.order) return
-    const updated = onAdvance(result.order.id)
-    if (updated) {
-      setLoading(true)
-      const data = await trackShipment(updated.resi, [updated])
-      setResult(data)
+    setLoading(true)
+    try {
+      const updated = await onAdvance(result.order.id)
+      if (updated) {
+        const data = await trackShipment(updated.resi, [updated])
+        setResult(data)
+      }
+    } finally {
       setLoading(false)
     }
   }

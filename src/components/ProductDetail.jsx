@@ -1,9 +1,9 @@
 import { useState } from 'react'
-import { CreditCard, Minus, Plus, ShoppingCart, Star, X } from 'lucide-react'
+import { CreditCard, MapPin, Minus, Plus, ShoppingCart, Star, X } from 'lucide-react'
 import { formatPrice } from '../utils/format.js'
 import { productImage } from '../data/products.js'
 
-export default function ProductDetail({ product, onClose, onAdd, onBuyNow }) {
+export default function ProductDetail({ product, profile, onClose, onAdd, onBuyNow }) {
   const [qty, setQty] = useState(1)
   const discount = product.oldPrice
     ? Math.round((1 - product.price / product.oldPrice) * 100)
@@ -30,6 +30,11 @@ export default function ProductDetail({ product, onClose, onAdd, onBuyNow }) {
             </div>
             <div className="detail-price">{formatPrice(product.price)}</div>
             {product.oldPrice && <div className="detail-old-price">{formatPrice(product.oldPrice)}</div>}
+
+            <div className="detail-shipping">
+              <MapPin size={13} />
+              <span>Dikirim dari <strong>{product.location}</strong> ke <strong>{profile?.city || 'lokasi kamu'}</strong></span>
+            </div>
 
             <div className="detail-section">
               <h4>Deskripsi</h4>

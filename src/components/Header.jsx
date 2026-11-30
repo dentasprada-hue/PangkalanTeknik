@@ -1,7 +1,18 @@
 import { useState } from 'react'
-import { MapPin, ReceiptText, Search, ShoppingCart, Wrench } from 'lucide-react'
+import { MapPin, ReceiptText, Search, ShoppingCart, UserRound, Wrench } from 'lucide-react'
 
-export default function Header({ query, onSearch, page, onNavigate, cartCount, onCart }) {
+export default function Header({
+  query,
+  onSearch,
+  page,
+  onNavigate,
+  cartCount,
+  onCart,
+  user,
+  profile,
+  onAccount,
+  onEditLocation,
+}) {
   const [value, setValue] = useState(query)
 
   const submit = (event) => {
@@ -9,6 +20,9 @@ export default function Header({ query, onSearch, page, onNavigate, cartCount, o
     onSearch(value.trim())
     onNavigate('home')
   }
+
+  const accountLabel = profile?.full_name?.trim().split(' ')[0] || (user ? 'Akun' : 'Masuk')
+  const city = profile?.city?.trim() || 'Lokasi belum diatur'
 
   return (
     <header className="site-header">
@@ -34,11 +48,15 @@ export default function Header({ query, onSearch, page, onNavigate, cartCount, o
         </form>
 
         <nav className="header-actions" aria-label="Navigasi utama">
+          <button className="header-link account-link" onClick={onAccount} aria-label={user ? 'Lihat akun dan alamat' : 'Masuk atau daftar'}>
+            <UserRound size={22} strokeWidth={1.8} />
+            <span>{accountLabel}</span>
+          </button>
           <button className={`header-link ${page === 'orders' ? 'active' : ''}`} onClick={() => onNavigate('orders')}>
             <ReceiptText size={22} strokeWidth={1.8} />
             <span>Pesanan</span>
           </button>
-          <button className={`header-link ${page === 'track' ? 'active' : ''}`} onClick={() => onNavigate('track')}>
+          <button className={`header-link track-link ${page === 'track' ? 'active' : ''}`} onClick={() => onNavigate('track')}>
             <MapPin size={22} strokeWidth={1.8} />
             <span>Lacak Paket</span>
           </button>
@@ -47,6 +65,14 @@ export default function Header({ query, onSearch, page, onNavigate, cartCount, o
             {cartCount > 0 && <span className="cart-count">{cartCount}</span>}
           </button>
         </nav>
+      </div>
+
+      <div className="location-bar">
+        <div className="container location-inner">
+          <MapPin size={14} />
+          <span>Dikirim ke: <strong title={city}>{city}</strong></span>
+          <button onClick={onEditLocation}>{user ? (profile?.city ? 'Ubah' : 'Atur Lokasi') : 'Masuk / Daftar'}</button>
+        </div>
       </div>
     </header>
   )

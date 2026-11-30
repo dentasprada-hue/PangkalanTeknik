@@ -6,8 +6,10 @@ Website jualan sparepart bus & truk untuk usaha **Pangkalan Teknik**. Alurnya te
 
 - 🏠 **Beranda**: banner promo, kategori, pencarian, pengurutan, 10 produk sparepart bus.
 - 🛒 **Keranjang**: tambah/kurangi/hapus item, subtitle otomatis.
-- 💳 **Checkout**: form alamat, pilih ekspedisi (JNE / J&T / SiCepat), pilih pembayaran (Transfer, QRIS, COD).
-- 📦 **Pesanan Saya**: riwayat pesanan yang tersimpan di browser (`localStorage`).
+- 🔐 **Akun**: login/register via Supabase Auth. Checkout hanya bisa setelah nama, nomor HP, alamat, dan kota terisi.
+- 📍 **Lokasi**: alamat tersimpan per akun, ditampilkan di header ("Dikirim ke ...") dan detail produk.
+- 💳 **Checkout**: alamat dari akun, pilih ekspedisi (JNE / J&T / SiCepat), pilih pembayaran (Transfer, QRIS, COD).
+- 📦 **Pesanan Saya**: riwayat pesanan tersimpan di Supabase dan terpisah otomatis per akun (RLS).
 - 📍 **Lacak Paket**: input resi/ID pesanan, timeline perjalanan paket, progress bar, dan tombol **Simulasikan Update Status**.
 - 📱 **Responsif**: navigasi bawah khusus mobile, grid produk 2 kolom di HP, tanpa horizontal scroll/swipe.
 - 🖼️ **Foto produk asli**: 10 foto stok disimpan lokal di `public/images/` (kredit ada di [`docs/PHOTO-CREDITS.md`](docs/PHOTO-CREDITS.md)).
@@ -33,6 +35,22 @@ npm run build
 npm run preview
 ```
 
+## Supabase (database & akun)
+
+Project yang dipakai: `https://fnjtlujdqatbyxckfysh.supabase.co`.
+
+- Migration lengkap (tabel `profiles`, `products`, `orders`, `order_items`, trigger, dan RLS) ada di [`supabase/migrations/0001_init.sql`](supabase/migrations/0001_init.sql).
+- Tabel sudah aktif dengan **Row Level Security**: user hanya bisa membaca/menulis profil dan pesanannya sendiri. Katalog produk bisa dibaca publik.
+- File `.env` berisi `VITE_SUPABASE_URL` dan `VITE_SUPABASE_PUBLISHABLE_KEY`. Publishable key **aman di browser** selama RLS aktif. Salin `.env.example` sebagai contoh.
+- Nilai di `.env` juga punya fallback di `src/lib/supabase.js`, jadi GitHub Pages tetap berfungsi walau secrets belum diset. Opsi secrets: `VITE_SUPABASE_URL` dan `VITE_SUPABASE_PUBLISHABLE_KEY` di repo → Settings → Secrets and variables → Actions.
+- **Secret key (`sb_secret_...`) tidak pernah dipakai di frontend dan tidak boleh committed.** Karena pernah ditempel di chat, sebaiknya di-rotate di dashboard Supabase.
+
+Alur akun:
+
+1. Klik **Masuk / Daftar** di header (atau saat checkout) untuk buat akun.
+2. Setelah masuk, isi **Alamat Pengiriman** (nama, HP, alamat, kota, provinsi, kode pos).
+3. Keranjang dan pesanan tersimpan per akun, tidak campur dengan akun lain.
+
 ## Cara kerja fitur lacak paket
 
 Fitur lacak berjalan dalam **mode simulasi**:
@@ -40,7 +58,7 @@ Fitur lacak berjalan dalam **mode simulasi**:
 - Setiap pesanan baru otomatis mendapat nomor resi.
 - Status naik satu tahap setiap ~12 detik sejak pesanan dibuat: **Dibuat → Dikemas → Diterima Kurir → Dalam Perjalanan → Sampai Tujuan**.
 - Tombol **Simulasikan Update Status** mempercepat simulasi tanpa menunggu.
-- Data pesanan disimpan di `localStorage`, jadi tetap ada saat halaman di-refresh (namun tidak sinkron antar-perangkat/browser).
+- Data pesanan disimpan di Supabase, jadi tetap ada saat refresh dan bisa diakses dari perangkat lain dengan akun yang sama.
 
 Logika simulasi ada di `src/services/trackingApi.js`. Komponen React hanya memanggil `trackShipment(resi, orders)`, sehingga nanti bisa diganti ke API asli tanpa mengubah tampilan.
 
@@ -50,28 +68,32 @@ Detail riset API tracking asli (dan alasan kenapa tetap pakai simulasi) ada di [
 
 ```text
 src/
-  App.jsx                 # state utama: keranjang, pesanan, navigasi
+  App.jsx                 # state utama: auth, profil, keranjang, pesanan, navigasi
   styles.css              # seluruh styling (tema biru)
-  data/products.js        # 10 produk + helper path foto lokal
+  lib/supabase.js         # client Supabase (publishable key)
+  services/storeApi.js    # query products/profiles/orders ke Supabase
   services/trackingApi.js # API lacak paket (simulasi, siap diganti API asli)
   utils/format.js         # format rupiah, tanggal, ID & resi
+  utils/profile.js        # validasi kelengkapan profil
+  data/products.js        # fallback katalog + helper path foto lokal
   components/
     Header.jsx, CategoryBar.jsx, Banner.jsx
     ProductGrid.jsx, ProductCard.jsx, ProductDetail.jsx
     CartDrawer.jsx, Checkout.jsx, Orders.jsx
     Tracking.jsx, BottomNav.jsx, Footer.jsx
+    AuthModal.jsx, ProfileModal.jsx
+supabase/migrations/0001_init.sql # schema + RLS + seed produk
 docs/API-TRACKING.md      # perbandingan API tracking + cara pasang
 docs/PHOTO-CREDITS.md     # sumber foto produk (Pexels)
 ```
 
 ## Catatan sebelum dipakai sungguhan
 
-Ini adalah **demo front-end**. Untuk operasional usaha sehari-hari, tambahkan:
+Database dan akun sudah memakai Supabase. Untuk operasional usaha sehari-hari, tambahkan:
 
-1. Backend + database (MySQL/PostgreSQL/Firebase/Supabase) agar pesanan tidak hanya tersimpan di browser.
-2. Payment gateway sungguhan (Midtrans / QRIS static + verifikasi manual).
+1. Payment gateway sungguhan (Midtrans / QRIS static + verifikasi manual), karena checkout saat ini hanya membuat pesanan tanpa pembayaran.
+2. Halaman admin untuk mengelola stok, harga, dan status pesanan.
 3. API tracking berbayar atau workspace ekspedisi untuk resi asli.
-4. Halaman admin untuk mengelola stok, harga, dan status pesanan.
 
 ## Deploy gratis ke GitHub Pages
 

@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { ArrowLeft, CreditCard, Info, MapPin, PackageCheck, Truck } from 'lucide-react'
 import { formatPrice } from '../utils/format.js'
 import { productImage } from '../data/products.js'
+import { isProfileComplete } from '../utils/profile.js'
 
 const couriers = [
   { name: 'JNE Regular', price: 15000, eta: '2-3 hari' },
@@ -11,28 +12,23 @@ const couriers = [
 
 const payments = ['Transfer Bank BCA', 'QRIS', 'Bayar di Tempat (COD)']
 
-export default function Checkout({ cart, subtotal, onBack, onPlaceOrder }) {
-  const [form, setForm] = useState({ name: '', phone: '', address: '', city: 'Jakarta Pusat', note: '' })
+export default function Checkout({ cart, subtotal, profile, onBack, onEditProfile, onPlaceOrder, submitting }) {
   const [courier, setCourier] = useState(couriers[0].name)
   const [payment, setPayment] = useState(payments[0])
+  const [note, setNote] = useState('')
   const [error, setError] = useState('')
 
+  const complete = isProfileComplete(profile)
   const shipping = couriers.find((item) => item.name === courier)?.price || 0
-
-  const update = (field) => (event) => setForm((current) => ({ ...current, [field]: event.target.value }))
 
   const submit = (event) => {
     event.preventDefault()
-    if (!form.name.trim() || !form.phone.trim() || !form.address.trim()) {
-      setError('Lengkapi nama, nomor HP, dan alamat terlebih dahulu.')
-      return
-    }
-    if (form.phone.replace(/\D/g, '').length < 9) {
-      setError('Nomor HP tidak valid.')
+    if (!complete) {
+      setError('Lengkapi profil dan alamat dulu sebelum checkout.')
       return
     }
     setError('')
-    onPlaceOrder({ ...form, courier, payment, shipping, total: subtotal + shipping })
+    onPlaceOrder({ courier, payment, shipping, note })
   }
 
   return (
@@ -40,32 +36,40 @@ export default function Checkout({ cart, subtotal, onBack, onPlaceOrder }) {
       <button className="back-link" onClick={onBack}><ArrowLeft size={15} /> Kembali ke belanja</button>
       <h1 className="page-title">Checkout</h1>
 
+      {!complete && (
+        <div className="alert-card">
+          <MapPin size={18} />
+          <div>
+            <p><strong>Alamat pengiriman belum lengkap.</strong> Isi nama lengkap, nomor HP, alamat, dan kota dulu sebelum bisa membeli.</p>
+            <button className="btn-outline" type="button" onClick={onEditProfile}>Lengkapi Profil Sekarang</button>
+          </div>
+        </div>
+      )}
+
       <form className="checkout-grid" onSubmit={submit}>
         <div className="checkout-left">
           <section className="panel">
             <h2 className="panel-title"><MapPin size={17} /> Alamat Pengiriman</h2>
-            <div className="form-grid">
-              <label>
-                Nama Penerima
-                <input value={form.name} onChange={update('name')} placeholder="Nama lengkap" />
-              </label>
-              <label>
-                Nomor HP
-                <input value={form.phone} onChange={update('phone')} placeholder="08xxxxxxxxxx" inputMode="tel" />
-              </label>
-              <label className="full">
-                Alamat Lengkap
-                <textarea value={form.address} onChange={update('address')} placeholder="Jalan, nomor rumah, RT/RW, kecamatan" rows="3" />
-              </label>
-              <label>
-                Kota / Kabupaten
-                <input value={form.city} onChange={update('city')} />
-              </label>
-              <label>
-                Catatan (opsional)
-                <input value={form.note} onChange={update('note')} placeholder="Contoh: kirim siang hari" />
-              </label>
+            <div className="address-card">
+              <div className="address-card-head">
+                <span className="address-label">{profile?.label || 'Rumah'}</span>
+                <strong>{profile?.full_name || 'Nama belum diisi'}</strong>
+              </div>
+              <p>{profile?.phone || 'Nomor HP belum diisi'}</p>
+              <p>
+                {profile?.address || 'Alamat belum diisi'}
+                {profile?.city ? `, ${profile.city}` : ''}
+                {profile?.province ? `, ${profile.province}` : ''}
+                {profile?.postal_code ? ` ${profile.postal_code}` : ''}
+              </p>
+              <button className="btn-outline" type="button" onClick={onEditProfile}>
+                <MapPin size={14} /> {complete ? 'Ubah Alamat' : 'Isi Alamat'}
+              </button>
             </div>
+            <label className="checkout-note">
+              Catatan untuk penjual (opsional)
+              <input value={note} onChange={(event) => setNote(event.target.value)} placeholder="Contoh: kirim siang hari" />
+            </label>
           </section>
 
           <section className="panel">
@@ -109,10 +113,10 @@ export default function Checkout({ cart, subtotal, onBack, onPlaceOrder }) {
             <div className="summary-line"><span>Ongkos kirim</span><span>{formatPrice(shipping)}</span></div>
             <div className="summary-total"><span>Total Tagihan</span><strong>{formatPrice(subtotal + shipping)}</strong></div>
             {error && <p className="form-error">{error}</p>}
-            <button className="btn-primary full" type="submit" disabled={cart.length === 0}>
-              <PackageCheck size={15} /> Buat Pesanan
+            <button className="btn-primary full" type="submit" disabled={!complete || submitting || cart.length === 0}>
+              <PackageCheck size={15} /> {submitting ? 'Menyimpan pesanan...' : 'Buat Pesanan'}
             </button>
-            <p className="demo-note"><Info size={14} /> Demo: pesanan disimpan di browser ini, tidak ada pembayaran asli.</p>
+            <p className="demo-note"><Info size={14} /> Pesanan tersimpan di akunmu, tidak ada pembayaran asli.</p>
           </section>
         </aside>
       </form>
