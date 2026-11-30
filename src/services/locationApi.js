@@ -51,6 +51,8 @@ export function getMapTiles(latitude, longitude, zoom = 16) {
   const centerY = latToPixel(lat, zoom)
   const tileX = Math.floor(centerX / TILE_SIZE)
   const tileY = Math.floor(centerY / TILE_SIZE)
+  const offsetX = centerX - tileX * TILE_SIZE
+  const offsetY = centerY - tileY * TILE_SIZE
 
   const tiles = []
   for (let row = -1; row <= 1; row += 1) {
@@ -64,7 +66,7 @@ export function getMapTiles(latitude, longitude, zoom = 16) {
   return {
     zoom,
     tiles,
-    left: MAP_WIDTH / 2 - centerX,
-    top: MAP_HEIGHT / 2 - centerY,
+    left: MAP_WIDTH / 2 - offsetX,
+    top: MAP_HEIGHT / 2 - offsetY,
   }
 }
