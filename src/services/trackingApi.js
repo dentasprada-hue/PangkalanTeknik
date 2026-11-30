@@ -8,6 +8,8 @@
  * Lihat docs/API-TRACKING.md untuk daftar API asli dan cara pasangnya.
  */
 
+import { fullAddress } from '../utils/profile.js'
+
 export const STAGE_MS = 12_000 // tiap 12 detik status naik 1 tahap (khusus demo)
 
 export const stages = [
@@ -84,7 +86,7 @@ export async function trackShipment(resi, orders = []) {
       resi: order.resi,
       courier: order.courier,
       receiver: order.customer.name,
-      destination: order.customer.address,
+      destination: fullAddress(order.customer) || order.customer.address,
       stage,
       status: stages[stage].label,
       isDemo: true,

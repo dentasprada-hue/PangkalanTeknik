@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Lock, Mail, Phone, User, X } from 'lucide-react'
+import { Eye, EyeOff, Lock, Mail, Phone, User, X } from 'lucide-react'
 import { supabase } from '../lib/supabase.js'
 
 const initialForm = { name: '', phone: '', email: '', password: '' }
@@ -7,8 +7,8 @@ const initialForm = { name: '', phone: '', email: '', password: '' }
 export default function AuthModal({ onClose, onSuccess }) {
   const [mode, setMode] = useState('login')
   const [form, setForm] = useState(initialForm)
+  const [showPassword, setShowPassword] = useState(false)
   const [error, setError] = useState('')
-  const [info, setInfo] = useState('')
   const [loading, setLoading] = useState(false)
 
   const update = (field) => (event) => setForm((current) => ({ ...current, [field]: event.target.value }))
@@ -16,13 +16,12 @@ export default function AuthModal({ onClose, onSuccess }) {
   const switchMode = (next) => {
     setMode(next)
     setError('')
-    setInfo('')
+    setShowPassword(false)
   }
 
   const submit = async (event) => {
     event.preventDefault()
     setError('')
-    setInfo('')
 
     if (!form.email.trim() || !form.password) {
       setError('Email dan password wajib diisi.')
@@ -51,10 +50,17 @@ export default function AuthModal({ onClose, onSuccess }) {
           },
         })
         if (signUpError) throw signUpError
+
+        // Autoconfirm sudah aktif, tapi kalau session belum ada langsung masuk
+        // dengan kredensial yang baru dibuat (tanpa email verifikasi).
         if (!data.session) {
-          setInfo('Akun berhasil dibuat. Cek email untuk verifikasi, lalu masuk kembali.')
-          setMode('login')
-          return
+          const { error: signInError } = await supabase.auth.signInWithPassword({
+            email: form.email.trim(),
+            password: form.password,
+          })
+          if (signInError) {
+            throw new Error('Akun dibuat, tapi gagal masuk otomatis. Coba masuk dengan email dan password yang sama.')
+          }
         }
       } else {
         const { error: signInError } = await supabase.auth.signInWithPassword({
@@ -79,8 +85,8 @@ export default function AuthModal({ onClose, onSuccess }) {
         <h2>{mode === 'login' ? 'Masuk ke Akun' : 'Buat Akun Baru'}</h2>
         <p className="modal-subtitle">
           {mode === 'login'
-            ? 'Masuk untuk melihat pesanan dan lokasi pengirimanmu.'
-            : 'Daftar gratis, lalu lengkapi alamat sebelum checkout.'}
+            ? 'Masuk pakai Gmail/email yang kamu pakai sehari-hari.'
+            : 'Daftar pakai Gmail/email kamu. Langsung masuk, tanpa verifikasi.'}
         </p>
 
         <div className="modal-tabs">
@@ -103,15 +109,33 @@ export default function AuthModal({ onClose, onSuccess }) {
           )}
           <label className="modal-field">
             <span>Email</span>
-            <div className="modal-input"><Mail size={16} /><input value={form.email} onChange={update('email')} placeholder="nama@email.com" type="email" autoComplete="email" /></div>
+            <div className="modal-input"><Mail size={16} /><input value={form.email} onChange={update('email')} placeholder="nama@gmail.com" type="email" autoComplete="email" /></div>
+            <small className="field-hint">Boleh pakai Gmail atau email lain yang kamu pakai.</small>
           </label>
           <label className="modal-field">
             <span>Password</span>
-            <div className="modal-input"><Lock size={16} /><input value={form.password} onChange={update('password')} placeholder="Minimal 6 karakter" type="password" autoComplete={mode === 'login' ? 'current-password' : 'new-password'} /></div>
+            <div className="modal-input">
+              <Lock size={16} />
+              <input
+                value={form.password}
+                onChange={update('password')}
+                placeholder="Minimal 6 karakter"
+                type={showPassword ? 'text' : 'password'}
+                autoComplete={mode === 'login' ? 'current-password' : 'new-password'}
+              />
+              <button
+                className="password-toggle"
+                type="button"
+                onClick={() => setShowPassword((current) => !current)}
+                aria-label={showPassword ? 'Sembunyikan password' : 'Tampilkan password'}
+                title={showPassword ? 'Sembunyikan password' : 'Tampilkan password'}
+              >
+                {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
+              </button>
+            </div>
           </label>
 
           {error && <p className="form-error">{error}</p>}
-          {info && <p className="modal-info">{info}</p>}
 
           <button className="btn-primary full modal-actions" type="submit" disabled={loading}>
             {loading ? 'Memproses...' : mode === 'login' ? 'Masuk' : 'Daftar'}

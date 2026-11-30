@@ -6,8 +6,8 @@ Website jualan sparepart bus & truk untuk usaha **Pangkalan Teknik**. Alurnya te
 
 - 🏠 **Beranda**: banner promo, kategori, pencarian, pengurutan, 10 produk sparepart bus.
 - 🛒 **Keranjang**: tambah/kurangi/hapus item, subtitle otomatis.
-- 🔐 **Akun**: login/register via Supabase Auth. Checkout hanya bisa setelah nama, nomor HP, alamat, dan kota terisi.
-- 📍 **Lokasi**: alamat tersimpan per akun, ditampilkan di header ("Dikirim ke ...") dan detail produk.
+- 🔐 **Akun**: login/register pakai Gmail/email yang dipakai sehari-hari, langsung masuk tanpa verifikasi email. Password bisa ditampilkan/disembunyikan. Checkout hanya bisa setelah nama, HP, alamat, detail alamat, dan kota terisi.
+- 📍 **Lokasi**: tombol **Gunakan Lokasi Saya** mengambil titik asli user, mengisi wilayah sekitar otomatis, dan menampilkan peta. Detail alamat (nomor rumah/patokan) tetap wajib diisi manual. Alamat tersimpan per akun dan tampil di header ("Dikirim ke ...").
 - 💳 **Checkout**: alamat dari akun, pilih ekspedisi (JNE / J&T / SiCepat), pilih pembayaran (Transfer, QRIS, COD).
 - 📦 **Pesanan Saya**: riwayat pesanan tersimpan di Supabase dan terpisah otomatis per akun (RLS).
 - 📍 **Lacak Paket**: input resi/ID pesanan, timeline perjalanan paket, progress bar, dan tombol **Simulasikan Update Status**.
@@ -39,16 +39,17 @@ npm run preview
 
 Project yang dipakai: `https://fnjtlujdqatbyxckfysh.supabase.co`.
 
-- Migration lengkap (tabel `profiles`, `products`, `orders`, `order_items`, trigger, dan RLS) ada di [`supabase/migrations/0001_init.sql`](supabase/migrations/0001_init.sql).
+- Migration lengkap (tabel `profiles`, `products`, `orders`, `order_items`, trigger, dan RLS) ada di [`supabase/migrations/0001_init.sql`](supabase/migrations/0001_init.sql). Kolom titik lokasi dan detail alamat ada di [`supabase/migrations/0002_profile_location.sql`](supabase/migrations/0002_profile_location.sql).
 - Tabel sudah aktif dengan **Row Level Security**: user hanya bisa membaca/menulis profil dan pesanannya sendiri. Katalog produk bisa dibaca publik.
 - File `.env` berisi `VITE_SUPABASE_URL` dan `VITE_SUPABASE_PUBLISHABLE_KEY`. Publishable key **aman di browser** selama RLS aktif. Salin `.env.example` sebagai contoh.
 - Nilai di `.env` juga punya fallback di `src/lib/supabase.js`, jadi GitHub Pages tetap berfungsi walau secrets belum diset. Opsi secrets: `VITE_SUPABASE_URL` dan `VITE_SUPABASE_PUBLISHABLE_KEY` di repo → Settings → Secrets and variables → Actions.
+- Auth sudah diset `mailer_autoconfirm = true` (tanpa email verifikasi) dan redirect URLs Vercel/GitHub Pages/localhost terdaftar. Kalau dibuat project baru, ulangi pengaturan di Auth → Providers → Email dan Auth → URL Configuration.
 - **Secret key (`sb_secret_...`) tidak pernah dipakai di frontend dan tidak boleh committed.** Karena pernah ditempel di chat, sebaiknya di-rotate di dashboard Supabase.
 
 Alur akun:
 
 1. Klik **Masuk / Daftar** di header (atau saat checkout) untuk buat akun.
-2. Setelah masuk, isi **Alamat Pengiriman** (nama, HP, alamat, kota, provinsi, kode pos).
+2. Setelah masuk, buka **Alamat Pengiriman**, tekan **Gunakan Lokasi Saya**, lalu isi detail alamat (nomor rumah/patokan). Kota, provinsi, dan kode pos akan diisi otomatis tapi tetap bisa diubah.
 3. Keranjang dan pesanan tersimpan per akun, tidak campur dengan akun lain.
 
 ## Cara kerja fitur lacak paket
@@ -72,6 +73,7 @@ src/
   styles.css              # seluruh styling (tema biru)
   lib/supabase.js         # client Supabase (publishable key)
   services/storeApi.js    # query products/profiles/orders ke Supabase
+  services/locationApi.js # reverse geocode + embed peta tanpa API key
   services/trackingApi.js # API lacak paket (simulasi, siap diganti API asli)
   utils/format.js         # format rupiah, tanggal, ID & resi
   utils/profile.js        # validasi kelengkapan profil

@@ -23,7 +23,7 @@ import {
   getProducts,
   saveProfile,
 } from './services/storeApi.js'
-import { isProfileComplete } from './utils/profile.js'
+import { emptyProfileForm, isProfileComplete } from './utils/profile.js'
 
 const CART_KEY = 'pangkalan-teknik-cart'
 
@@ -122,13 +122,9 @@ export default function App() {
           return
         }
         const created = await saveProfile(user.id, {
+          ...emptyProfileForm,
           fullName: user.user_metadata?.full_name || '',
           phone: user.user_metadata?.phone || '',
-          address: '',
-          city: '',
-          province: '',
-          postalCode: '',
-          label: 'Rumah',
         })
         if (active) {
           setProfile(created)

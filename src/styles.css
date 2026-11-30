@@ -1218,6 +1218,25 @@ p {
   border-color: var(--primary);
 }
 
+.password-toggle {
+  display: flex;
+  align-items: center;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  padding: 4px;
+  cursor: pointer;
+}
+
+.password-toggle:hover {
+  color: var(--primary);
+}
+
+.field-hint {
+  color: var(--muted);
+  font-size: 11px;
+}
+
 .modal-actions {
   margin-top: 6px;
 }
@@ -1337,6 +1356,46 @@ p {
 .form-grid select:focus,
 .track-input input:focus {
   border-color: var(--primary);
+}
+
+.location-action {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.location-action .btn-outline {
+  width: 100%;
+}
+
+.location-action small {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.location-map {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.location-map iframe {
+  width: 100%;
+  height: 180px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+
+.location-map span {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.location-info {
+  margin: 0;
 }
 
 .alert-card {

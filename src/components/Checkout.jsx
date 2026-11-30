@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { ArrowLeft, CreditCard, Info, MapPin, PackageCheck, Truck } from 'lucide-react'
 import { formatPrice } from '../utils/format.js'
 import { productImage } from '../data/products.js'
-import { isProfileComplete } from '../utils/profile.js'
+import { fullAddress, isProfileComplete } from '../utils/profile.js'
 
 const couriers = [
   { name: 'JNE Regular', price: 15000, eta: '2-3 hari' },
@@ -40,7 +40,7 @@ export default function Checkout({ cart, subtotal, profile, onBack, onEditProfil
         <div className="alert-card">
           <MapPin size={18} />
           <div>
-            <p><strong>Alamat pengiriman belum lengkap.</strong> Isi nama lengkap, nomor HP, alamat, dan kota dulu sebelum bisa membeli.</p>
+            <p><strong>Alamat pengiriman belum lengkap.</strong> Isi nama lengkap, nomor HP, alamat sekitar, detail alamat, dan kota dulu sebelum bisa membeli.</p>
             <button className="btn-outline" type="button" onClick={onEditProfile}>Lengkapi Profil Sekarang</button>
           </div>
         </div>
@@ -57,7 +57,7 @@ export default function Checkout({ cart, subtotal, profile, onBack, onEditProfil
               </div>
               <p>{profile?.phone || 'Nomor HP belum diisi'}</p>
               <p>
-                {profile?.address || 'Alamat belum diisi'}
+                {fullAddress(profile) || 'Alamat belum diisi'}
                 {profile?.city ? `, ${profile.city}` : ''}
                 {profile?.province ? `, ${profile.province}` : ''}
                 {profile?.postal_code ? ` ${profile.postal_code}` : ''}
