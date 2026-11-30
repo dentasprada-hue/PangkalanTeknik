@@ -19,7 +19,7 @@ import { colors, ui } from '../src/lib/theme.js'
 
 export default function LoginScreen() {
   const router = useRouter()
-  const { signIn } = useAuth()
+  const { signIn, error: authError } = useAuth()
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [showPassword, setShowPassword] = useState(false)
@@ -88,7 +88,7 @@ export default function LoginScreen() {
             </View>
           </View>
 
-          {error ? <Text style={ui.error}>{error}</Text> : null}
+          {error || authError ? <Text style={ui.error}>{error || authError}</Text> : null}
 
           <Pressable
             style={[ui.button, loading && ui.buttonDisabled]}

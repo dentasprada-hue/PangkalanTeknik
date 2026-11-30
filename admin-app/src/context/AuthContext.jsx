@@ -1,7 +1,24 @@
+import AsyncStorage from '@react-native-async-storage/async-storage'
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react'
 import { supabase } from '../lib/supabase.js'
 
 const AuthContext = createContext(null)
+const ADMIN_CACHE_KEY = 'pangkalan-teknik-admin-uid'
+
+const withTimeout = (promise, ms, message) =>
+  new Promise((resolve, reject) => {
+    const timer = setTimeout(() => reject(new Error(message)), ms)
+    Promise.resolve(promise).then(
+      (value) => {
+        clearTimeout(timer)
+        resolve(value)
+      },
+      (err) => {
+        clearTimeout(timer)
+        reject(err)
+      },
+    )
+  })
 
 export function AuthProvider({ children }) {
   // undefined = sesi masih dibaca dari AsyncStorage.
@@ -14,8 +31,11 @@ export function AuthProvider({ children }) {
   useEffect(() => {
     let active = true
 
-    supabase.auth
-      .getSession()
+    withTimeout(
+      supabase.auth.getSession(),
+      8000,
+      'Sesi tidak merespons. Restart Expo dengan cache dibersihkan.',
+    )
       .then(({ data }) => {
         if (active) setSession(data.session || null)
       })
@@ -37,14 +57,30 @@ export function AuthProvider({ children }) {
   }, [])
 
   const loadRole = useCallback(async (userId) => {
-    const [profileResult, roleResult] = await Promise.all([
-      supabase.from('profiles').select('*').eq('id', userId).maybeSingle(),
+    const roleResult = await withTimeout(
       supabase.rpc('is_admin'),
-    ])
-    if (profileResult.error) throw profileResult.error
+      6000,
+      'Gagal memeriksa akses admin. Periksa koneksi internet.',
+    )
     if (roleResult.error) throw roleResult.error
-    setProfile(profileResult.data || null)
-    setIsAdmin(Boolean(roleResult.data))
+    const admin = Boolean(roleResult.data)
+    setIsAdmin(admin)
+
+    try {
+      if (admin) await AsyncStorage.setItem(ADMIN_CACHE_KEY, userId)
+      else await AsyncStorage.removeItem(ADMIN_CACHE_KEY)
+    } catch {
+      // Cache gagal ditulis tidak mengubah keputusan RLS di server.
+    }
+
+    // Profil tidak menahan splash screen; diisi setelah role selesai dicek.
+    supabase
+      .from('profiles')
+      .select('*')
+      .eq('id', userId)
+      .maybeSingle()
+      .then(({ data }) => setProfile(data || null))
+      .catch(() => {})
   }, [])
 
   useEffect(() => {
@@ -54,12 +90,43 @@ export function AuthProvider({ children }) {
       if (session === undefined) return
       setReady(false)
       if (!session) {
-        setProfile(null)
-        setIsAdmin(false)
-        setError('')
-        setReady(true)
+        try {
+          await AsyncStorage.removeItem(ADMIN_CACHE_KEY)
+        } catch {
+          // Abaikan bila storage tidak tersedia.
+        }
+        if (active) {
+          setProfile(null)
+          setIsAdmin(false)
+          setError('')
+          setReady(true)
+        }
         return
       }
+
+      let cachedAdmin = false
+      try {
+        cachedAdmin = (await AsyncStorage.getItem(ADMIN_CACHE_KEY)) === session.user.id
+      } catch {
+        // Abaikan bila storage tidak tersedia.
+      }
+
+      if (cachedAdmin) {
+        // Pakai cache untuk tampil cepat, lalu validasi ulang ke server.
+        if (active) {
+          setIsAdmin(true)
+          setError('')
+          setReady(true)
+        }
+        loadRole(session.user.id).catch((err) => {
+          if (active) {
+            setIsAdmin(false)
+            setError(err.message || 'Akses admin tidak valid.')
+          }
+        })
+        return
+      }
+
       try {
         await loadRole(session.user.id)
         if (active) setError('')
