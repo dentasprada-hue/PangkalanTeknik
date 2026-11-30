@@ -1,0 +1,63 @@
+import { useEffect, useState } from 'react'
+
+const slides = [
+  {
+    eyebrow: 'PANGKALAN TEKNIK',
+    title: 'Sparepart Bus Original, Harga Bersahabat',
+    subtitle: 'Diskon sampai 25% untuk semua handle, spion, kursi & seatbelt.',
+    action: 'Belanja Sekarang',
+    emoji: '🚌',
+    bg: 'linear-gradient(120deg, #ff7337 0%, #ee4d2d 55%, #d73211 100%)',
+  },
+  {
+    eyebrow: 'GRATIS ONGKIR',
+    title: 'Kirim ke Seluruh Jabodetabek',
+    subtitle: 'Minimal belanja Rp500.000, ongkir ditanggung toko.',
+    action: 'Lihat Promo',
+    emoji: '📦',
+    bg: 'linear-gradient(120deg, #ff9a44 0%, #f76b1c 55%, #e65100 100%)',
+  },
+  {
+    eyebrow: 'LAKAC PAKET',
+    title: 'Pesanan Mudah Dilacak',
+    subtitle: 'Cek posisi paketmu kapan saja lewat halaman Lacak Paket.',
+    action: 'Lacak Sekarang',
+    emoji: '🚚',
+    bg: 'linear-gradient(120deg, #4facfe 0%, #2f80ed 55%, #1b57c2 100%)',
+  },
+]
+
+export default function Banner({ onAction }) {
+  const [active, setActive] = useState(0)
+
+  useEffect(() => {
+    const timer = setInterval(() => setActive((current) => (current + 1) % slides.length), 5000)
+    return () => clearInterval(timer)
+  }, [])
+
+  const slide = slides[active]
+
+  return (
+    <section className="hero container" style={{ background: slide.bg }}>
+      <div className="hero-content">
+        <span className="hero-eyebrow">{slide.eyebrow}</span>
+        <h1>{slide.title}</h1>
+        <p>{slide.subtitle}</p>
+        <button className="hero-cta" onClick={onAction}>{slide.action}</button>
+      </div>
+      <div className="hero-art" aria-hidden="true">
+        <span>{slide.emoji}</span>
+      </div>
+      <div className="hero-dots">
+        {slides.map((item, index) => (
+          <button
+            key={item.title}
+            className={index === active ? 'active' : ''}
+            onClick={() => setActive(index)}
+            aria-label={`Slide ${index + 1}`}
+          />
+        ))}
+      </div>
+    </section>
+  )
+}
