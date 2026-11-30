@@ -11,8 +11,7 @@ export const products = [
     rating: 4.9,
     stock: 24,
     location: 'Jakarta Pusat',
-    icon: '🚪',
-    tone: '#ffe9e3',
+    image: 'images/handle-pintu.jpg',
     badge: 'Terlaris',
     description:
       'Handle pintu bus berbahan stainless steel anti karat. Cocok untuk bus patroli, bus kota, dan bus pariwisata. Mudah dipasang dan nyaman digenggam.',
@@ -28,8 +27,7 @@ export const products = [
     rating: 4.8,
     stock: 15,
     location: 'Jakarta Pusat',
-    icon: '🪞',
-    tone: '#e8f1ff',
+    image: 'images/spion-bus.jpg',
     badge: 'Promo',
     description:
       'Set spion bus ukuran besar dengan kaca anti silau. Memberikan pandangan lebih luas untuk sopir bus dan truk. Termasuk bracket pemasangan.',
@@ -45,8 +43,7 @@ export const products = [
     rating: 4.9,
     stock: 38,
     location: 'Jakarta Pusat',
-    icon: '💡',
-    tone: '#fff5d6',
+    image: 'images/lampu-depan.jpg',
     badge: 'Terlaris',
     description:
       'Lampu depan bus LED hemat daya dengan cahaya terang dan fokus. Mendukung tegangan 12V sampai 24V sehingga fleksibel untuk berbagai jenis kendaraan.',
@@ -62,8 +59,7 @@ export const products = [
     rating: 4.7,
     stock: 8,
     location: 'Jakarta Pusat',
-    icon: '🪑',
-    tone: '#efe7ff',
+    image: 'images/kursi-bus.jpg',
     badge: 'Promo',
     description:
       'Kursi bus dengan sandaran bisa direbahkan (reclining). Dilengkapi bantalan tebal dan bahan kulit sintetis yang mudah dibersihkan.',
@@ -79,8 +75,7 @@ export const products = [
     rating: 4.8,
     stock: 52,
     location: 'Jakarta Pusat',
-    icon: '🎿',
-    tone: '#e6f7ef',
+    image: 'images/seatbelt-bus.jpg',
     badge: 'Terlaris',
     description:
       'Sabuk pengaman bus model 3 poin dengan panjang yang bisa disesuaikan. Penting untuk keselamatan penumpang dan memenuhi standar kelayakan kendaraan.',
@@ -96,8 +91,7 @@ export const products = [
     rating: 4.6,
     stock: 20,
     location: 'Jakarta Pusat',
-    icon: '🛤️',
-    tone: '#eef2f5',
+    image: 'images/handrail-bus.jpg',
     badge: 'Baru',
     description:
       'Pipa pegangan penumpang berbahan stainless steel. Cocok untuk lorong bus kota dan bus pariwisata, tahan karat dan kuat menahan beban.',
@@ -113,8 +107,7 @@ export const products = [
     rating: 4.7,
     stock: 18,
     location: 'Jakarta Pusat',
-    icon: '🌧️',
-    tone: '#e4f4fa',
+    image: 'images/wiper-bus.jpg',
     badge: 'Promo',
     description:
       'Lengan wiper bus tugas berat yang kuat dan stabil saat menyapu kaca. Cocok untuk kaca depan bus besar dengan ukuran panjang.',
@@ -130,8 +123,7 @@ export const products = [
     rating: 4.5,
     stock: 11,
     location: 'Jakarta Pusat',
-    icon: '🪟',
-    tone: '#eaf6ff',
+    image: 'images/kaca-jendela.jpg',
     badge: 'Baru',
     description:
       'Kaca jendela bus berbahan tempered glass yang lebih aman karena pecah menjadi butiran kecil. Siap pasang untuk jendela samping bus.',
@@ -147,8 +139,7 @@ export const products = [
     rating: 4.6,
     stock: 16,
     location: 'Jakarta Pusat',
-    icon: '⚙️',
-    tone: '#f2eee8',
+    image: 'images/tuas-gear.jpg',
     badge: 'Promo',
     description:
       'Tuas persneling bus lengkap dengan gagang dan mekanisme perpindahan gigi. Presisi dan awet untuk pemakaian harian armada bus.',
@@ -164,8 +155,7 @@ export const products = [
     rating: 4.8,
     stock: 30,
     location: 'Jakarta Pusat',
-    icon: '🔩',
-    tone: '#f3f0e8',
+    image: 'images/engsel-pintu.jpg',
     badge: 'Terlaris',
     description:
       'Engsel pintu bus model tiga siku dengan daya tahan tinggi. Cocok untuk pintu penumpang yang sering dibuka tutup setiap hari.',
@@ -173,16 +163,10 @@ export const products = [
   },
 ]
 
-/** Gambar produk dibuat lokal (SVG) supaya tidak bergantung pada internet. */
-export function productArt(product, label = '') {
-  const text = label || product.name.split(' ').slice(0, 2).join(' ')
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="500" height="500" viewBox="0 0 500 500">
-    <rect width="500" height="500" fill="${product.tone}"/>
-    <circle cx="400" cy="90" r="120" fill="#ffffff" opacity="0.35"/>
-    <circle cx="70" cy="430" r="140" fill="#ffffff" opacity="0.25"/>
-    <text x="250" y="260" font-size="180" text-anchor="middle" dominant-baseline="central">${product.icon}</text>
-    <text x="250" y="395" font-size="26" font-weight="bold" fill="#3d3d3d" text-anchor="middle" font-family="Arial, sans-serif">${text}</text>
-    <text x="250" y="435" font-size="16" fill="#8a8a8a" text-anchor="middle" font-family="Arial, sans-serif" letter-spacing="2">PANGKALAN TEKNIK</text>
-  </svg>`
-  return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`
+/** Path foto produk, aman untuk GitHub Pages (BASE_URL). */
+export function productImage(product) {
+  if (!product) return ''
+  if (product.image) return `${import.meta.env.BASE_URL}${product.image}`
+  const match = products.find((item) => item.id === product.id)
+  return match ? `${import.meta.env.BASE_URL}${match.image}` : ''
 }

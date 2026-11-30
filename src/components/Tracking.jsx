@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { ArrowRight, Check, FastForward, Info, MapPin, Package, ShoppingBag } from 'lucide-react'
 import { stages, trackShipment } from '../services/trackingApi.js'
 
 export default function Tracking({ initialResi, orders, onAdvance, onShop }) {
@@ -52,7 +53,7 @@ export default function Tracking({ initialResi, orders, onAdvance, onShop }) {
 
       <form className="track-search panel" onSubmit={submit}>
         <div className="track-input">
-          <span>📦</span>
+          <Package size={20} strokeWidth={1.8} />
           <input
             value={resi}
             onChange={(event) => setResi(event.target.value)}
@@ -94,7 +95,7 @@ export default function Tracking({ initialResi, orders, onAdvance, onShop }) {
               <span className="tracking-label">Dikirim dari</span>
               <strong>Pangkalan Teknik, Jakarta Pusat</strong>
             </div>
-            <div className="route-arrow">→</div>
+            <ArrowRight className="route-arrow" size={20} />
             <div className="route-detail">
               <span className="tracking-label">Ditujukan ke</span>
               <strong>{result.destination}</strong>
@@ -107,7 +108,9 @@ export default function Tracking({ initialResi, orders, onAdvance, onShop }) {
             </div>
             {stages.map((stage, index) => (
               <div className={`step ${index <= result.stage ? 'done' : ''}`} key={stage.code}>
-                <span className="step-dot">{index <= result.stage ? '✓' : index + 1}</span>
+                <span className="step-dot">
+                  {index <= result.stage ? <Check size={14} strokeWidth={3} /> : index + 1}
+                </span>
                 <small>{stage.label}</small>
               </div>
             ))}
@@ -129,14 +132,15 @@ export default function Tracking({ initialResi, orders, onAdvance, onShop }) {
 
           <div className="tracking-footer">
             <p className="demo-note">
-              ⓘ Mode simulasi: status berjalan otomatis setiap beberapa detik untuk keperluan demo.
+              <Info size={14} />
+              <span>Mode simulasi: status berjalan otomatis setiap beberapa detik untuk keperluan demo.</span>
             </p>
             {result.order ? (
               <button className="btn-outline" onClick={advance} disabled={loading}>
-                ⏩ Simulasikan Update Status
+                <FastForward size={15} /> Simulasikan Update Status
               </button>
             ) : (
-              <button className="btn-outline" onClick={onShop}>Belanja Sparepart</button>
+              <button className="btn-outline" onClick={onShop}><ShoppingBag size={15} /> Belanja Sparepart</button>
             )}
           </div>
         </section>

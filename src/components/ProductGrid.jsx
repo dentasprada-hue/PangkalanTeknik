@@ -1,3 +1,4 @@
+import { Search } from 'lucide-react'
 import ProductCard from './ProductCard.jsx'
 
 export default function ProductGrid({ products, sort, onSort, total, onDetail, onAdd, query }) {
@@ -21,7 +22,7 @@ export default function ProductGrid({ products, sort, onSort, total, onDetail, o
 
       {products.length === 0 ? (
         <div className="empty-state">
-          <span className="empty-icon">🔍</span>
+          <Search className="empty-icon" size={44} strokeWidth={1.6} />
           <h3>Produk tidak ditemukan</h3>
           <p>Coba kata kunci lain, misalnya “spion” atau “seatbelt”.</p>
           {query && <span className="empty-query">Pencarian: “{query}”</span>}

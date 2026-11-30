@@ -1,6 +1,7 @@
 import { useState } from 'react'
+import { ArrowLeft, CreditCard, Info, MapPin, PackageCheck, Truck } from 'lucide-react'
 import { formatPrice } from '../utils/format.js'
-import { productArt } from '../data/products.js'
+import { productImage } from '../data/products.js'
 
 const couriers = [
   { name: 'JNE Regular', price: 15000, eta: '2-3 hari' },
@@ -36,13 +37,13 @@ export default function Checkout({ cart, subtotal, onBack, onPlaceOrder }) {
 
   return (
     <main className="container page checkout-page">
-      <button className="back-link" onClick={onBack}>← Kembali ke belanja</button>
+      <button className="back-link" onClick={onBack}><ArrowLeft size={15} /> Kembali ke belanja</button>
       <h1 className="page-title">Checkout</h1>
 
       <form className="checkout-grid" onSubmit={submit}>
         <div className="checkout-left">
           <section className="panel">
-            <h2 className="panel-title">📍 Alamat Pengiriman</h2>
+            <h2 className="panel-title"><MapPin size={17} /> Alamat Pengiriman</h2>
             <div className="form-grid">
               <label>
                 Nama Penerima
@@ -68,7 +69,7 @@ export default function Checkout({ cart, subtotal, onBack, onPlaceOrder }) {
           </section>
 
           <section className="panel">
-            <h2 className="panel-title">🚚 Pilih Pengiriman</h2>
+            <h2 className="panel-title"><Truck size={17} /> Pilih Pengiriman</h2>
             <div className="option-list">
               {couriers.map((item) => (
                 <label className={`option-item ${courier === item.name ? 'selected' : ''}`} key={item.name}>
@@ -81,7 +82,7 @@ export default function Checkout({ cart, subtotal, onBack, onPlaceOrder }) {
           </section>
 
           <section className="panel">
-            <h2 className="panel-title">💳 Metode Pembayaran</h2>
+            <h2 className="panel-title"><CreditCard size={17} /> Metode Pembayaran</h2>
             <div className="option-list">
               {payments.map((item) => (
                 <label className={`option-item ${payment === item ? 'selected' : ''}`} key={item}>
@@ -99,7 +100,7 @@ export default function Checkout({ cart, subtotal, onBack, onPlaceOrder }) {
             <div className="summary-items">
               {cart.map((item) => (
                 <div className="summary-item" key={item.id}>
-                  <img src={productArt(item)} alt="" />
+                  <img src={productImage(item)} alt="" />
                   <span>{item.name}<small>{item.qty} × {formatPrice(item.price)}</small></span>
                 </div>
               ))}
@@ -108,8 +109,10 @@ export default function Checkout({ cart, subtotal, onBack, onPlaceOrder }) {
             <div className="summary-line"><span>Ongkos kirim</span><span>{formatPrice(shipping)}</span></div>
             <div className="summary-total"><span>Total Tagihan</span><strong>{formatPrice(subtotal + shipping)}</strong></div>
             {error && <p className="form-error">{error}</p>}
-            <button className="btn-primary full" type="submit" disabled={cart.length === 0}>Buat Pesanan</button>
-            <p className="demo-note">Demo: pesanan disimpan di browser ini, tidak ada pembayaran asli.</p>
+            <button className="btn-primary full" type="submit" disabled={cart.length === 0}>
+              <PackageCheck size={15} /> Buat Pesanan
+            </button>
+            <p className="demo-note"><Info size={14} /> Demo: pesanan disimpan di browser ini, tidak ada pembayaran asli.</p>
           </section>
         </aside>
       </form>

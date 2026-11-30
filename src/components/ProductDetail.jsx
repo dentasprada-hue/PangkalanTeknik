@@ -1,6 +1,7 @@
 import { useState } from 'react'
+import { CreditCard, Minus, Plus, ShoppingCart, Star, X } from 'lucide-react'
 import { formatPrice } from '../utils/format.js'
-import { productArt } from '../data/products.js'
+import { productImage } from '../data/products.js'
 
 export default function ProductDetail({ product, onClose, onAdd, onBuyNow }) {
   const [qty, setQty] = useState(1)
@@ -11,17 +12,17 @@ export default function ProductDetail({ product, onClose, onAdd, onBuyNow }) {
   return (
     <div className="overlay" onClick={onClose}>
       <div className="detail-modal" onClick={(event) => event.stopPropagation()}>
-        <button className="icon-button detail-close" onClick={onClose} aria-label="Tutup">✕</button>
+        <button className="icon-button detail-close" onClick={onClose} aria-label="Tutup"><X size={18} /></button>
         <div className="detail-grid">
           <div className="detail-image">
-            <img src={productArt(product, product.name)} alt={product.name} />
+            <img src={productImage(product)} alt={product.name} />
             {discount && <span className="detail-discount">Hemat {discount}%</span>}
           </div>
           <div className="detail-body">
             <div className="detail-category">{product.category}</div>
             <h2>{product.name}</h2>
             <div className="detail-meta">
-              <span>⭐ {product.rating} rating</span>
+              <span className="rating"><Star size={13} fill="currentColor" /> {product.rating} rating</span>
               <span>•</span>
               <span>{product.sold} terjual</span>
               <span>•</span>
@@ -43,18 +44,18 @@ export default function ProductDetail({ product, onClose, onAdd, onBuyNow }) {
             <div className="detail-section">
               <h4>Jumlah</h4>
               <div className="qty-control">
-                <button onClick={() => setQty((n) => Math.max(1, n - 1))} aria-label="Kurangi">−</button>
+                <button onClick={() => setQty((n) => Math.max(1, n - 1))} aria-label="Kurangi"><Minus size={14} /></button>
                 <span>{qty}</span>
-                <button onClick={() => setQty((n) => Math.min(product.stock, n + 1))} aria-label="Tambah">+</button>
+                <button onClick={() => setQty((n) => Math.min(product.stock, n + 1))} aria-label="Tambah"><Plus size={14} /></button>
               </div>
             </div>
 
             <div className="detail-actions">
               <button className="btn-outline" onClick={() => { onAdd(product, qty); onClose() }}>
-                + Keranjang
+                <ShoppingCart size={15} /> Keranjang
               </button>
               <button className="btn-primary" onClick={() => { onBuyNow(product, qty); onClose() }}>
-                Beli Sekarang
+                <CreditCard size={15} /> Beli Sekarang
               </button>
             </div>
           </div>

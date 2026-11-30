@@ -9,8 +9,9 @@ Website jualan sparepart bus & truk untuk usaha **Pangkalan Teknik**. Tampilan d
 - 💳 **Checkout**: form alamat, pilih ekspedisi (JNE / J&T / SiCepat), pilih pembayaran (Transfer, QRIS, COD).
 - 📦 **Pesanan Saya**: riwayat pesanan yang tersimpan di browser (`localStorage`).
 - 📍 **Lacak Paket**: input resi/ID pesanan, timeline perjalanan paket mirip Shopee, progress bar, dan tombol **Simulasikan Update Status**.
-- 📱 **Responsif**: navigasi bawah khusus mobile, grid produk 2 kolom di HP.
-- 🖼️ **Gambar produk lokal**: dibuat dari SVG, jadi tetap tampil tanpa internet.
+- 📱 **Responsif**: navigasi bawah khusus mobile, grid produk 2 kolom di HP, tanpa horizontal scroll/swipe.
+- 🖼️ **Foto produk asli**: 10 foto stok disimpan lokal di `public/images/` (kredit ada di [`docs/PHOTO-CREDITS.md`](docs/PHOTO-CREDITS.md)).
+- 🔧 **Ikon SVG**: semua ikon UI memakai `lucide-react`, bukan emoji.
 
 Daftar 10 produk: handle pintu, spion, lampu LED, kursi bus, seatbelt, handrail, wiper arm, kaca jendela, tuas gear, dan engsel pintu.
 
@@ -51,7 +52,7 @@ Detail riset API tracking asli (dan alasan kenapa tetap pakai simulasi) ada di [
 src/
   App.jsx                 # state utama: keranjang, pesanan, navigasi
   styles.css              # seluruh styling (tema oranye ala Shopee)
-  data/products.js        # 10 produk + generator gambar SVG
+  data/products.js        # 10 produk + helper path foto lokal
   services/trackingApi.js # API lacak paket (simulasi, siap diganti API asli)
   utils/format.js         # format rupiah, tanggal, ID & resi
   components/
@@ -60,6 +61,7 @@ src/
     CartDrawer.jsx, Checkout.jsx, Orders.jsx
     Tracking.jsx, BottomNav.jsx, Footer.jsx
 docs/API-TRACKING.md      # perbandingan API tracking + cara pasang
+docs/PHOTO-CREDITS.md     # sumber foto produk (Pexels)
 ```
 
 ## Catatan sebelum dipakai sungguhan

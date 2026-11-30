@@ -1,5 +1,6 @@
+import { MapPin, Plus, Star } from 'lucide-react'
 import { formatPrice } from '../utils/format.js'
-import { productArt } from '../data/products.js'
+import { productImage } from '../data/products.js'
 
 export default function ProductCard({ product, onDetail, onAdd }) {
   const discount = product.oldPrice
@@ -9,7 +10,7 @@ export default function ProductCard({ product, onDetail, onAdd }) {
   return (
     <article className="product-card" onClick={() => onDetail(product)}>
       <div className="product-image-wrap">
-        <img src={productArt(product)} alt={product.name} loading="lazy" />
+        <img src={productImage(product)} alt={product.name} loading="lazy" />
         {product.badge && <span className="product-badge">{product.badge}</span>}
         {discount && (
           <span className="discount-badge">
@@ -25,11 +26,11 @@ export default function ProductCard({ product, onDetail, onAdd }) {
           {product.oldPrice && <span>{formatPrice(product.oldPrice)}</span>}
         </div>
         <div className="product-meta">
-          <span className="rating">⭐ {product.rating}</span>
+          <span className="rating"><Star size={12} fill="currentColor" /> {product.rating}</span>
           <span>•</span>
           <span>{product.sold} terjual</span>
         </div>
-        <div className="product-location">📍 {product.location}</div>
+        <div className="product-location"><MapPin size={12} /> {product.location}</div>
       </div>
       <button
         className="add-button"
@@ -39,7 +40,7 @@ export default function ProductCard({ product, onDetail, onAdd }) {
         }}
         aria-label={`Tambah ${product.name} ke keranjang`}
       >
-        +
+        <Plus size={18} strokeWidth={2.2} />
       </button>
     </article>
   )

@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
+import { BadgeCheck, CircleCheck, MapPin, ShoppingCart, Truck, Wallet } from 'lucide-react'
 import Banner from './components/Banner.jsx'
 import BottomNav from './components/BottomNav.jsx'
 import CartDrawer from './components/CartDrawer.jsx'
@@ -86,8 +87,7 @@ export default function App() {
           name: product.name,
           price: product.price,
           qty,
-          icon: product.icon,
-          tone: product.tone,
+          image: product.image,
         },
       ]
     })
@@ -117,7 +117,7 @@ export default function App() {
       shipping: customer.shipping,
       total: customer.total,
       customer,
-      items: cart.map(({ id, name, price, qty, icon, tone }) => ({ id, name, price, qty, icon, tone })),
+      items: cart.map(({ id, name, price, qty, image }) => ({ id, name, price, qty, image })),
       stageOffset: 0,
     }
     setOrders((current) => [order, ...current])
@@ -156,10 +156,10 @@ export default function App() {
           <CategoryBar categories={categories} category={category} onChange={setCategory} />
           <Banner onAction={() => document.getElementById('produk')?.scrollIntoView({ behavior: 'smooth' })} />
           <div className="container highlights">
-            <div className="highlight-item"><span>✅</span><div><strong>100% Original</strong><small>Sparepart ber garansi</small></div></div>
-            <div className="highlight-item"><span>🚚</span><div><strong>Kirim Cepat</strong><small>Se-Jabodetabek & luar kota</small></div></div>
-            <div className="highlight-item"><span>💰</span><div><strong>Harga Bersahabat</strong><small>Khusus usaha & armada</small></div></div>
-            <div className="highlight-item"><span>📍</span><div><strong>Lacak Paket</strong><small>Pantau pesanan kapan saja</small></div></div>
+            <div className="highlight-item"><BadgeCheck className="highlight-icon" size={26} /><div><strong>100% Original</strong><small>Sparepart ber garansi</small></div></div>
+            <div className="highlight-item"><Truck className="highlight-icon" size={26} /><div><strong>Kirim Cepat</strong><small>Se-Jabodetabek &amp; luar kota</small></div></div>
+            <div className="highlight-item"><Wallet className="highlight-icon" size={26} /><div><strong>Harga Bersahabat</strong><small>Khusus usaha &amp; armada</small></div></div>
+            <div className="highlight-item"><MapPin className="highlight-icon" size={26} /><div><strong>Lacak Paket</strong><small>Pantau pesanan kapan saja</small></div></div>
           </div>
           <div id="produk">
             <ProductGrid
@@ -186,7 +186,7 @@ export default function App() {
         ) : (
           <main className="container page">
             <div className="empty-state big">
-              <span className="empty-icon">🛒</span>
+              <ShoppingCart className="empty-icon" size={52} strokeWidth={1.5} />
               <h2>Keranjang masih kosong</h2>
               <p>Tambahkan sparepart dulu sebelum checkout.</p>
               <button className="btn-primary" onClick={() => navigate('home')}>Mulai Belanja</button>
@@ -238,7 +238,7 @@ export default function App() {
         />
       )}
 
-      {toast && <div className="toast" role="status">{toast}</div>}
+      {toast && <div className="toast" role="status"><CircleCheck size={15} /> {toast}</div>}
     </div>
   )
 }

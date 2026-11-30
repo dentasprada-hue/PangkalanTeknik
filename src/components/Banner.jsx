@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { BusFront, Package, Truck } from 'lucide-react'
 
 const slides = [
   {
@@ -6,7 +7,7 @@ const slides = [
     title: 'Sparepart Bus Original, Harga Bersahabat',
     subtitle: 'Diskon sampai 25% untuk semua handle, spion, kursi & seatbelt.',
     action: 'Belanja Sekarang',
-    emoji: '🚌',
+    Icon: BusFront,
     bg: 'linear-gradient(120deg, #ff7337 0%, #ee4d2d 55%, #d73211 100%)',
   },
   {
@@ -14,7 +15,7 @@ const slides = [
     title: 'Kirim ke Seluruh Jabodetabek',
     subtitle: 'Minimal belanja Rp500.000, ongkir ditanggung toko.',
     action: 'Lihat Promo',
-    emoji: '📦',
+    Icon: Package,
     bg: 'linear-gradient(120deg, #ff9a44 0%, #f76b1c 55%, #e65100 100%)',
   },
   {
@@ -22,7 +23,7 @@ const slides = [
     title: 'Pesanan Mudah Dilacak',
     subtitle: 'Cek posisi paketmu kapan saja lewat halaman Lacak Paket.',
     action: 'Lacak Sekarang',
-    emoji: '🚚',
+    Icon: Truck,
     bg: 'linear-gradient(120deg, #4facfe 0%, #2f80ed 55%, #1b57c2 100%)',
   },
 ]
@@ -36,6 +37,7 @@ export default function Banner({ onAction }) {
   }, [])
 
   const slide = slides[active]
+  const SlideIcon = slide.Icon
 
   return (
     <section className="hero container" style={{ background: slide.bg }}>
@@ -46,7 +48,7 @@ export default function Banner({ onAction }) {
         <button className="hero-cta" onClick={onAction}>{slide.action}</button>
       </div>
       <div className="hero-art" aria-hidden="true">
-        <span>{slide.emoji}</span>
+        <SlideIcon size={150} strokeWidth={1.35} />
       </div>
       <div className="hero-dots">
         {slides.map((item, index) => (
