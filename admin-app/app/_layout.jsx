@@ -14,7 +14,7 @@ const ADMIN_ROUTES = [
 ]
 
 function RootNavigator() {
-  const { session, isAdmin, ready, error, signOut } = useAuth()
+  const { session, isAdmin, ready, error, forceLogin } = useAuth()
   const pathname = usePathname()
 
   if (!ready) {
@@ -23,7 +23,7 @@ function RootNavigator() {
         <ActivityIndicator color={colors.primary} size="large" />
         <Text style={styles.loadingText}>Memuat akses admin...</Text>
         {error ? <Text style={styles.loadingError}>{error}</Text> : null}
-        <Pressable style={styles.skipButton} onPress={() => signOut().catch(() => {})}>
+        <Pressable style={styles.skipButton} onPress={forceLogin}>
           <Text style={styles.skipText}>Buka halaman login</Text>
         </Pressable>
       </View>

@@ -1,5 +1,5 @@
 import AsyncStorage from '@react-native-async-storage/async-storage'
-import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react'
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react'
 import { tokenIsAdmin } from '../lib/jwt.js'
 import { supabase } from '../lib/supabase.js'
 
@@ -28,6 +28,8 @@ export function AuthProvider({ children }) {
   const [isAdmin, setIsAdmin] = useState(false)
   const [ready, setReady] = useState(false)
   const [error, setError] = useState('')
+  const [forceGuest, setForceGuest] = useState(false)
+  const forceGuestRef = useRef(false)
   const adminClaim = tokenIsAdmin(session?.access_token)
 
   useEffect(() => {
@@ -39,17 +41,17 @@ export function AuthProvider({ children }) {
       'Sesi tidak merespons. Restart Expo dengan cache dibersihkan.',
     )
       .then(({ data }) => {
-        if (active) setSession(data.session || null)
+        if (active && !forceGuestRef.current) setSession(data.session || null)
       })
       .catch((err) => {
-        if (active) {
+        if (active && !forceGuestRef.current) {
           setError(err.message || 'Gagal memuat sesi.')
           setSession(null)
         }
       })
 
     const { data } = supabase.auth.onAuthStateChange((_event, nextSession) => {
-      if (active) setSession(nextSession)
+      if (active && !forceGuestRef.current) setSession(nextSession)
     })
 
     return () => {
@@ -90,6 +92,15 @@ export function AuthProvider({ children }) {
 
     async function hydrate() {
       if (session === undefined) return
+      if (forceGuest) {
+        if (active) {
+          setProfile(null)
+          setIsAdmin(false)
+          setError('')
+          setReady(true)
+        }
+        return
+      }
       setReady(false)
       if (!session) {
         try {
@@ -145,7 +156,7 @@ export function AuthProvider({ children }) {
     return () => {
       active = false
     }
-  }, [session?.user?.id, adminClaim, loadRole])
+  }, [session?.user?.id, adminClaim, forceGuest, loadRole])
 
   const refresh = useCallback(async () => {
     if (!session?.user) return
@@ -153,12 +164,30 @@ export function AuthProvider({ children }) {
   }, [session?.user?.id, loadRole])
 
   const signIn = useCallback(async ({ email, password }) => {
-    const { data, error: signInError } = await supabase.auth.signInWithPassword({
-      email: String(email || '').trim(),
-      password: String(password || ''),
-    })
+    const { data, error: signInError } = await withTimeout(
+      supabase.auth.signInWithPassword({
+        email: String(email || '').trim(),
+        password: String(password || ''),
+      }),
+      10000,
+      'Login tidak merespons. Periksa koneksi internet.',
+    )
     if (signInError) throw signInError
+    forceGuestRef.current = false
+    setForceGuest(false)
     return data.session
+  }, [])
+
+  const forceLogin = useCallback(() => {
+    // Langsung pindah ke form login tanpa menunggu signOut jaringan/storage.
+    forceGuestRef.current = true
+    setForceGuest(true)
+    setSession(null)
+    setProfile(null)
+    setIsAdmin(false)
+    setError('')
+    setReady(true)
+    supabase.auth.signOut().catch(() => {})
   }, [])
 
   const signOut = useCallback(async () => {
@@ -176,9 +205,10 @@ export function AuthProvider({ children }) {
       error,
       signIn,
       signOut,
+      forceLogin,
       refresh,
     }),
-    [session, profile, isAdmin, ready, error, signIn, signOut, refresh],
+    [session, profile, isAdmin, ready, error, signIn, signOut, forceLogin, refresh],
   )
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>
