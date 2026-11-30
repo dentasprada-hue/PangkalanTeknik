@@ -163,10 +163,14 @@ export const products = [
   },
 ]
 
-/** Path foto produk, aman untuk GitHub Pages (BASE_URL). */
+/** Foto produk: URL Supabase Storage dipakai apa adanya, path lokal tetap aman di GitHub Pages. */
 export function productImage(product) {
   if (!product) return ''
-  if (product.image) return `${import.meta.env.BASE_URL}${product.image}`
-  const match = products.find((item) => item.id === product.id)
-  return match ? `${import.meta.env.BASE_URL}${match.image}` : ''
+  const source = product.imageUrl || product.image_url || product.image
+  if (!source) {
+    const match = products.find((item) => item.id === product.id)
+    return match ? `${import.meta.env.BASE_URL}${match.image}` : ''
+  }
+  if (/^https?:\/\//i.test(source)) return source
+  return `${import.meta.env.BASE_URL}${source.replace(/^\//, '')}`
 }

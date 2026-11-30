@@ -56,9 +56,37 @@ const formatTime = (value) =>
     minute: '2-digit',
   })
 
-/** Hitung tahap berdasarkan waktu pesanan + offset simulasi. */
+const clampStage = (value) => {
+  const stage = Number(value)
+  if (!Number.isFinite(stage)) return 0
+  return Math.min(stages.length - 1, Math.max(0, Math.trunc(stage)))
+}
+
+const formatHistoryTime = (value) => {
+  if (!value) return formatTime(new Date())
+  const date = new Date(value)
+  return Number.isNaN(date.getTime()) ? String(value) : formatTime(date)
+}
+
+const normalizeHistory = (history = []) =>
+  history
+    .map((item) => ({
+      code: item.code || item.status_code || '',
+      label: item.label || item.status || item.description || 'Update status',
+      description: item.description || '',
+      location: item.location || '',
+      time: formatHistoryTime(item.time),
+      done: true,
+    }))
+    .filter((item) => item.label)
+
+/**
+ * Tahap pesanan. Kalau admin sudah sinkron/setting status, status dari admin
+ * yang dipakai. Jika belum, tetap pakai simulasi waktu + stage_offset.
+ */
 export function getStage(order) {
   if (!order) return 0
+  if (order.hasManualStatus || order.trackingSyncedAt) return clampStage(order.status)
   const elapsed = Date.now() - new Date(order.createdAt).getTime()
   return Math.min(stages.length - 1, Math.floor(Math.max(0, elapsed) / STAGE_MS) + (order.stageOffset || 0))
 }
@@ -77,8 +105,10 @@ export function buildTrackingResult(resi, orders = []) {
 
   if (order) {
     const stage = getStage(order)
+    const isManual = Boolean(order.hasManualStatus || order.trackingSyncedAt)
     const start = new Date(order.createdAt).getTime()
     const step = Math.max(STAGE_MS, (Date.now() - start) / Math.max(stage, 1))
+    const manualHistory = isManual ? normalizeHistory(order.trackingHistory) : []
 
     return {
       resi: order.resi,
@@ -87,13 +117,18 @@ export function buildTrackingResult(resi, orders = []) {
       destination: fullAddress(order.customer) || order.customer.address,
       stage,
       status: stages[stage].label,
-      isDemo: true,
+      isDemo: !isManual,
+      isManual,
+      trackingProvider: order.trackingProvider || (isManual ? 'manual' : ''),
       order,
-      history: stages.slice(0, stage + 1).map((item, index) => ({
-        ...item,
-        done: true,
-        time: formatTime(start + index * step),
-      })),
+      history:
+        manualHistory.length > 0
+          ? manualHistory
+          : stages.slice(0, stage + 1).map((item, index) => ({
+              ...item,
+              done: true,
+              time: formatTime(start + index * step),
+            })),
     }
   }
 

@@ -12,6 +12,8 @@ const toProduct = (row) => ({
   stock: row.stock,
   location: row.location,
   image: row.image,
+  imageUrl: row.image_url || '',
+  isActive: row.is_active ?? true,
   badge: row.badge,
   description: row.description,
   specs: Array.isArray(row.specs) ? row.specs : [],
@@ -51,7 +53,12 @@ const toOrder = (row) => {
       qty: item.qty,
       image: item.image || '',
     })),
+    status: Number(row.status || 0),
     stageOffset: row.stage_offset || 0,
+    trackingProvider: row.tracking_provider || '',
+    trackingHistory: Array.isArray(row.tracking_history) ? row.tracking_history : [],
+    trackingSyncedAt: row.tracking_synced_at || null,
+    hasManualStatus: Boolean(row.tracking_synced_at),
   }
 }
 

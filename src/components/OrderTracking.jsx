@@ -75,10 +75,16 @@ export default function OrderTracking({ order, onAdvance }) {
       <div className="tracking-footer">
         <p className="demo-note">
           <Info size={14} />
-          <span>Mode simulasi: status naik otomatis setiap beberapa detik.</span>
+          <span>
+            {result.isManual
+              ? `Status diperbarui toko${result.trackingProvider && result.trackingProvider !== 'manual' ? ` via ${result.trackingProvider}` : ''}.`
+              : 'Mode simulasi: status naik otomatis setiap beberapa detik.'}
+          </span>
         </p>
         {isDone ? (
           <span className="track-done"><Check size={15} /> Paket sudah sampai.</span>
+        ) : result.isManual ? (
+          <span className="track-done"><Check size={15} /> Menunggu update berikutnya dari toko.</span>
         ) : (
           <button className="btn-outline" onClick={advance} disabled={loading}>
             <FastForward size={15} /> {loading ? 'Memperbarui...' : 'Simulasikan Update Status'}

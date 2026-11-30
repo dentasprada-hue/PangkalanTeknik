@@ -2,6 +2,8 @@
 
 Kesimpulan penting: **belum ada API tracking resi Indonesia yang benar-benar gratis untuk produksi tanpa API key**. Paket gratis biasanya hanya mencakup cek ongkir, dashboard, atau trial API. Karena itu proyek ini menggunakan simulasi dulu, dengan struktur yang mudah diganti ke API asli.
 
+Update terbaru: status bisa diubah manual dari **APK admin**. Bila admin menyimpan status, kolom `orders.tracking_synced_at` diisi dan website berhenti memakai simulasi untuk pesanan itu. Jadi aplikasi tetap bisa dipakai operasional walau provider ekspedisi belum ada.
+
 ## Perbandingan penyedia
 
 | Penyedia | Paket gratis | API tracking | Cocok untuk |
@@ -88,3 +90,16 @@ export async function trackShipment(resi) {
 ```
 
 Dengan begitu, panel lacak di `OrderTracking.jsx` tidak perlu diubah.
+
+## Adapter yang dipakai sekarang
+
+Karena user memilih **adapter dulu**, kredensial provider belum dibeli dan belum ada API key:
+
+1. APK admin memanggil Edge Function `supabase/functions/sync-tracking`.
+2. Edge Function memverifikasi sesi + `public.is_admin()`.
+3. Karena provider belum dikonfigurasi, function membalas `{ fallback: true }`.
+4. APK menampilkan pesan fallback dan admin memakai tombol status manual (0–4).
+5. Status manual tersimpan di `orders.status`, `tracking_provider = 'manual'`, `tracking_synced_at`, dan `tracking_history`.
+6. Website membaca kolom tersebut lewat `getStage()` di `src/services/trackingApi.js`.
+
+Saat provider tersedia, ubah **hanya Edge Function**: simpan API key sebagai Supabase Secret, panggil endpoint provider, lalu kembalikan `status` (0–4) dan `history`. APK dan website tidak perlu diubah. Detail lengkap ada di [`ADMIN-APK.md`](ADMIN-APK.md).

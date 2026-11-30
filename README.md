@@ -12,7 +12,8 @@ Website jualan sparepart bus & truk untuk usaha **Pangkalan Teknik**. Alurnya te
 - 📦 **Pesanan Saya**: riwayat pesanan tersimpan di Supabase dan terpisah otomatis per akun (RLS).
 - 📍 **Lacak per Pesanan**: tombol **Lacak Paket** di tiap kartu pesanan membuka rute, progress, riwayat perjalanan, dan tombol **Simulasikan Update Status** langsung di halaman Pesanan — tanpa halaman lacak terpisah.
 - 📱 **Responsif**: navigasi bawah khusus mobile, grid produk 2 kolom di HP, tanpa horizontal scroll/swipe.
-- 🖼️ **Foto produk asli**: 10 foto stok disimpan lokal di `public/images/` (kredit ada di [`docs/PHOTO-CREDITS.md`](docs/PHOTO-CREDITS.md)).
+- 🧰 **Admin APK terpisah**: kelola produk, harga, foto, dan status pesanan lewat Expo; website tetap khusus pelanggan. Lihat [`docs/ADMIN-APK.md`](docs/ADMIN-APK.md).
+- 🖼️ **Foto produk asli**: 10 foto stok disimpan lokal di `public/images/` (kredit ada di [`docs/PHOTO-CREDITS.md`](docs/PHOTO-CREDITS.md)); foto baru dari admin memakai Supabase Storage.
 - 🔧 **Ikon SVG**: semua ikon UI memakai `lucide-react`, bukan emoji.
 
 Daftar 10 produk: handle pintu, spion, lampu LED, kursi bus, seatbelt, handrail, wiper arm, kaca jendela, tuas gear, dan engsel pintu.
@@ -39,8 +40,8 @@ npm run preview
 
 Project yang dipakai: `https://fnjtlujdqatbyxckfysh.supabase.co`.
 
-- Migration lengkap (tabel `profiles`, `products`, `orders`, `order_items`, trigger, dan RLS) ada di [`supabase/migrations/0001_init.sql`](supabase/migrations/0001_init.sql). Kolom titik lokasi dan detail alamat ada di [`supabase/migrations/0002_profile_location.sql`](supabase/migrations/0002_profile_location.sql).
-- Tabel sudah aktif dengan **Row Level Security**: user hanya bisa membaca/menulis profil dan pesanannya sendiri. Katalog produk bisa dibaca publik.
+- Migration lengkap (tabel `profiles`, `products`, `orders`, `order_items`, trigger, dan RLS) ada di [`supabase/migrations/0001_init.sql`](supabase/migrations/0001_init.sql). Kolom titik lokasi dan detail alamat ada di [`supabase/migrations/0002_profile_location.sql`](supabase/migrations/0002_profile_location.sql). Dukungan admin APK ada di [`supabase/migrations/0003_admin_app.sql`](supabase/migrations/0003_admin_app.sql).
+- Tabel sudah aktif dengan **Row Level Security**: user hanya bisa membaca/menulis profil dan pesanannya sendiri. Katalog produk bisa dibaca publik. Admin APK memakai `public.is_admin()` untuk mengelola data tanpa membuka akses ke akun biasa.
 - File `.env` berisi `VITE_SUPABASE_URL` dan `VITE_SUPABASE_PUBLISHABLE_KEY`. Publishable key **aman di browser** selama RLS aktif. Salin `.env.example` sebagai contoh.
 - Nilai di `.env` juga punya fallback di `src/lib/supabase.js`, jadi GitHub Pages tetap berfungsi walau secrets belum diset. Opsi secrets: `VITE_SUPABASE_URL` dan `VITE_SUPABASE_PUBLISHABLE_KEY` di repo → Settings → Secrets and variables → Actions.
 - Auth sudah diset `mailer_autoconfirm = true` (tanpa email verifikasi) dan redirect URLs Vercel/GitHub Pages/localhost terdaftar. Kalau dibuat project baru, ulangi pengaturan di Auth → Providers → Email dan Auth → URL Configuration.
@@ -61,9 +62,10 @@ Fitur lacak berjalan dalam **mode simulasi** dan diakses dari **Pesanan Saya**:
 - Status naik satu tahap setiap ~12 detik sejak pesanan dibuat: **Dibuat → Dikemas → Diterima Kurir → Dalam Perjalanan → Sampai Tujuan**.
 - Tombol **Simulasikan Update Status** mempercepat simulasi tanpa menunggu.
 - Data pesanan disimpan di Supabase, jadi tetap ada saat refresh dan bisa diakses dari perangkat lain dengan akun yang sama.
+- Kalau admin APK sudah menyimpan status/manual sync, website memakai status tersebut dan simulasi dimatikan untuk pesanan itu.
 - Tidak ada halaman atau menu **Lacak Paket** terpisah.
 
-Logika simulasi ada di `src/services/trackingApi.js`. Panel inline memakai `buildTrackingResult(resi, orders)` untuk langsung merender data pesanan, sedangkan `trackShipment(resi, orders)` tetap disediakan sebagai versi async kalau nanti diganti API asli. Tampilannya ada di `src/components/OrderTracking.jsx`.
+Logika simulasi ada di `src/services/trackingApi.js`. Panel inline memakai `buildTrackingResult(resi, orders)` untuk langsung merender data pesanan, sedangkan `trackShipment(resi, orders)` tetap disediakan sebagai versi async kalau nanti diganti API asli. Tampilannya ada di `src/components/OrderTracking.jsx`. Adapter dan fallback ekspedisi ada di [`docs/ADMIN-APK.md`](docs/ADMIN-APK.md).
 
 Detail riset API tracking asli (dan alasan kenapa tetap pakai simulasi) ada di [`docs/API-TRACKING.md`](docs/API-TRACKING.md).
 
@@ -76,7 +78,7 @@ src/
   lib/supabase.js         # client Supabase (publishable key)
   services/storeApi.js    # query products/profiles/orders ke Supabase
   services/locationApi.js # reverse geocode + ubin peta pratinjau tanpa API key
-  services/trackingApi.js # API lacak paket (simulasi, siap diganti API asli)
+  services/trackingApi.js # API lacak paket (simulasi + status manual admin)
   utils/format.js         # format rupiah, tanggal, ID & resi
   utils/profile.js        # validasi kelengkapan profil
   data/products.js        # fallback katalog + helper path foto lokal
@@ -87,6 +89,11 @@ src/
     BottomNav.jsx, Footer.jsx
     AuthModal.jsx, ProfileModal.jsx, LocationMap.jsx
 supabase/migrations/0001_init.sql # schema + RLS + seed produk
+supabase/migrations/0002_profile_location.sql # titik lokasi & detail alamat
+supabase/migrations/0003_admin_app.sql # role admin, Storage, kolom tracking
+supabase/functions/sync-tracking/ # adapter ekspedisi (fallback dulu)
+admin-app/                # project Expo untuk APK admin
+docs/ADMIN-APK.md         # cara grant admin, Expo Go, build APK
 docs/API-TRACKING.md      # perbandingan API tracking + cara pasang
 docs/PHOTO-CREDITS.md     # sumber foto produk (Pexels)
 ```
@@ -96,8 +103,8 @@ docs/PHOTO-CREDITS.md     # sumber foto produk (Pexels)
 Database dan akun sudah memakai Supabase. Untuk operasional usaha sehari-hari, tambahkan:
 
 1. Payment gateway sungguhan (Midtrans / QRIS static + verifikasi manual), karena checkout saat ini hanya membuat pesanan tanpa pembayaran.
-2. Halaman admin untuk mengelola stok, harga, dan status pesanan.
-3. API tracking berbayar atau workspace ekspedisi untuk resi asli.
+2. Admin sudah tersedia sebagai APK Expo; berikan akses admin ke satu email via `admin_users` (lihat [`docs/ADMIN-APK.md`](docs/ADMIN-APK.md)).
+3. API tracking berbayar atau workspace ekspedisi untuk resi asli. Sementara itu, status diubah manual dari APK dan adapter fallback sudah disiapkan.
 
 ## Deploy gratis ke GitHub Pages
 
