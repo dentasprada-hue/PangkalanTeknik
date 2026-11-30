@@ -7,7 +7,7 @@ import {
   Text,
   View,
 } from 'react-native'
-import { Feather } from '@expo/vector-icons'
+import Icon from '../src/components/Icon.jsx'
 import { useFocusEffect, useRouter } from 'expo-router'
 import Field from '../src/components/Field.jsx'
 import Screen from '../src/components/Screen.jsx'
@@ -98,11 +98,11 @@ export default function OrdersScreen() {
             <StatusPill status={order.status} />
           </View>
           <View style={styles.meta}>
-            <Feather name="user" size={14} color={colors.muted} />
+            <Icon name="user" size={14} color={colors.muted} />
             <Text style={styles.metaText}>{order.customer.name || '-'}</Text>
           </View>
           <View style={styles.meta}>
-            <Feather name="truck" size={14} color={colors.muted} />
+            <Icon name="truck" size={14} color={colors.muted} />
             <Text style={styles.metaText}>
               {order.courier} · {order.resi}
             </Text>
@@ -111,7 +111,7 @@ export default function OrdersScreen() {
             <Text style={styles.total}>{rupiah(order.total)}</Text>
             <View style={styles.detailLink}>
               <Text style={styles.detailText}>Detail</Text>
-              <Feather name="chevron-right" size={16} color={colors.primary} />
+              <Icon name="chevron-right" size={16} color={colors.primary} />
             </View>
           </View>
         </Pressable>

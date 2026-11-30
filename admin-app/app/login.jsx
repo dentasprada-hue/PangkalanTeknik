@@ -10,7 +10,7 @@ import {
   TextInput,
   View,
 } from 'react-native'
-import { Feather } from '@expo/vector-icons'
+import Icon from '../src/components/Icon.jsx'
 import { useRouter } from 'expo-router'
 import { StatusBar } from 'expo-status-bar'
 import Field from '../src/components/Field.jsx'
@@ -52,7 +52,7 @@ export default function LoginScreen() {
       <ScrollView contentContainerStyle={styles.container} keyboardShouldPersistTaps="handled">
         <View style={styles.hero}>
           <View style={styles.logo}>
-            <Feather name="tool" size={30} color="#ffffff" />
+            <Icon name="tool" size={30} color="#ffffff" />
           </View>
           <Text style={styles.brand}>Pangkalan Teknik</Text>
           <Text style={styles.tagline}>Aplikasi Admin</Text>
@@ -83,7 +83,7 @@ export default function LoginScreen() {
                 secureTextEntry={!showPassword}
               />
               <Pressable onPress={() => setShowPassword((value) => !value)} hitSlop={8}>
-                <Feather name={showPassword ? 'eye-off' : 'eye'} size={20} color={colors.muted} />
+                <Icon name={showPassword ? 'eye-off' : 'eye'} size={20} color={colors.muted} />
               </Pressable>
             </View>
           </View>

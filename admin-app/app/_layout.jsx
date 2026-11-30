@@ -1,5 +1,7 @@
+import { useEffect, useState } from 'react'
 import { ActivityIndicator, Pressable, StyleSheet, Text, View } from 'react-native'
 import { Redirect, Stack, usePathname } from 'expo-router'
+import * as Font from 'expo-font'
 import { StatusBar } from 'expo-status-bar'
 import { AuthProvider, useAuth } from '../src/context/AuthContext.jsx'
 import { colors } from '../src/lib/theme.js'
@@ -63,6 +65,25 @@ function RootNavigator() {
 }
 
 export default function RootLayout() {
+  const [fontReady, setFontReady] = useState(false)
+
+  useEffect(() => {
+    // Muat font dari aset lokal proyek, bukan dari node_modules.
+    // @expo/vector-icons lalu melihat Feather sebagai "loaded" dan tidak
+    // mencoba memuat ulang aset yang sering kosong di Expo Go.
+    Font.loadAsync({ feather: require('../assets/fonts/Feather.ttf') })
+      .catch(() => {})
+      .finally(() => setFontReady(true))
+  }, [])
+
+  if (!fontReady) {
+    return (
+      <View style={styles.loading}>
+        <ActivityIndicator color={colors.primary} size="large" />
+      </View>
+    )
+  }
+
   return (
     <AuthProvider>
       <RootNavigator />

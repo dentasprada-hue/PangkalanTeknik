@@ -1,5 +1,5 @@
 import { ActivityIndicator, Pressable, Text, View } from 'react-native'
-import { Feather } from '@expo/vector-icons'
+import Icon from '../src/components/Icon.jsx'
 import { useAuth } from '../src/context/AuthContext.jsx'
 import { colors, ui } from '../src/lib/theme.js'
 
@@ -9,7 +9,7 @@ export default function UnauthorizedScreen() {
   return (
     <View style={[ui.screen, { justifyContent: 'center', padding: 24 }]}>
       <View style={ui.card}>
-        <Feather name="lock" size={38} color={colors.primary} />
+        <Icon name="lock" size={38} color={colors.primary} />
         <Text style={[ui.title, { marginTop: 12 }]}>Akses Admin Diperlukan</Text>
         <Text style={ui.subtitle}>
           Akun {user?.email || 'ini'} belum terdaftar sebagai admin. Minta pemilik toko menambahkan

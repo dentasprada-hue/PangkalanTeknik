@@ -10,7 +10,7 @@ import {
   Text,
   View,
 } from 'react-native'
-import { Feather } from '@expo/vector-icons'
+import Icon from '../src/components/Icon.jsx'
 import * as ImagePicker from 'expo-image-picker'
 import { useLocalSearchParams, useRouter } from 'expo-router'
 import Field from '../src/components/Field.jsx'
@@ -169,7 +169,7 @@ export default function ProductFormScreen() {
             <Image source={{ uri: preview }} style={styles.preview} />
           ) : (
             <View style={[styles.preview, styles.previewPlaceholder]}>
-              <Feather name="image" size={28} color={colors.primary} />
+              <Icon name="image" size={28} color={colors.primary} />
             </View>
           )}
           <View style={{ flex: 1, gap: 8 }}>

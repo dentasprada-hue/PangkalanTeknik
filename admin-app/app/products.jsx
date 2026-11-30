@@ -9,7 +9,7 @@ import {
   Text,
   View,
 } from 'react-native'
-import { Feather } from '@expo/vector-icons'
+import Icon from '../src/components/Icon.jsx'
 import { useFocusEffect, useRouter } from 'expo-router'
 import Field from '../src/components/Field.jsx'
 import Screen from '../src/components/Screen.jsx'
@@ -75,7 +75,7 @@ export default function ProductsScreen() {
       subtitle="Ubah harga, stok, foto, dan status tampilan produk."
       action={
         <Pressable style={styles.addButton} onPress={() => router.push('/product-form')}>
-          <Feather name="plus" size={17} color="#ffffff" />
+          <Icon name="plus" size={17} color="#ffffff" />
           <Text style={styles.addText}>Tambah</Text>
         </Pressable>
       }
@@ -97,7 +97,7 @@ export default function ProductsScreen() {
               <Image source={{ uri: product.image_url }} style={styles.thumb} />
             ) : (
               <View style={[styles.thumb, styles.placeholder]}>
-                <Feather name="image" size={20} color={colors.primary} />
+                <Icon name="image" size={20} color={colors.primary} />
               </View>
             )}
             <View style={{ flex: 1 }}>

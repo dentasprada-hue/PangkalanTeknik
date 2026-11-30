@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { ActivityIndicator, Alert, Pressable, Text, View } from 'react-native'
-import { Feather } from '@expo/vector-icons'
+import Icon from '../src/components/Icon.jsx'
 import Screen from '../src/components/Screen.jsx'
 import { useAuth } from '../src/context/AuthContext.jsx'
 import { colors, ui } from '../src/lib/theme.js'
@@ -33,7 +33,7 @@ export default function AccountScreen() {
     <Screen title="Akun Admin" subtitle="Informasi akun yang sedang digunakan.">
       <View style={ui.card}>
         <View style={styles.avatar}>
-          <Feather name="user" size={28} color="#ffffff" />
+          <Icon name="user" size={28} color="#ffffff" />
         </View>
         <Info label="Nama" value={profile?.full_name || '-'} />
         <Info label="Email" value={user?.email || '-'} />

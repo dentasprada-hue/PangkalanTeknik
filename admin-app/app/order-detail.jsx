@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react'
 import { ActivityIndicator, Alert, Pressable, StyleSheet, Text, View } from 'react-native'
-import { Feather } from '@expo/vector-icons'
+import Icon from '../src/components/Icon.jsx'
 import { useLocalSearchParams } from 'expo-router'
 import Field from '../src/components/Field.jsx'
 import Screen from '../src/components/Screen.jsx'
@@ -138,7 +138,7 @@ export default function OrderDetailScreen() {
                 {syncing ? (
                   <ActivityIndicator color={colors.primary} size="small" />
                 ) : (
-                  <Feather name="refresh-cw" size={15} color={colors.primary} />
+                  <Icon name="refresh-cw" size={15} color={colors.primary} />
                 )}
                 <Text style={ui.ghostButtonText}>
                   {syncing ? 'Menghubungi ekspedisi...' : 'Coba Lacak Otomatis'}
