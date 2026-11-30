@@ -1341,8 +1341,7 @@ p {
 
 .form-grid input,
 .form-grid textarea,
-.form-grid select,
-.track-input input {
+.form-grid select {
   border: 1px solid var(--border);
   border-radius: 4px;
   padding: 10px 12px;
@@ -1353,8 +1352,7 @@ p {
 
 .form-grid input:focus,
 .form-grid textarea:focus,
-.form-grid select:focus,
-.track-input input:focus {
+.form-grid select:focus {
   border-color: var(--primary);
 }
 
@@ -1717,56 +1715,56 @@ p {
   font-size: 16px;
 }
 
-/* ---------- Tracking ---------- */
+/* ---------- Lacak per pesanan ---------- */
 
-.track-search {
+.order-actions {
   display: flex;
-  gap: 10px;
-  max-width: 720px;
+  justify-content: flex-end;
 }
 
-.track-input {
-  flex: 1;
-  display: flex;
+.order-actions .btn-primary {
+  display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
 }
 
-.track-input > svg {
-  color: var(--primary);
-  flex: none;
+.order-track-wrap {
+  border-top: 1px dashed var(--border);
+  background: #f8fbff;
+  padding: 16px 18px 18px;
 }
 
-.track-input input {
-  flex: 1;
-  min-width: 0;
+.order-track-panel {
+  width: 100%;
 }
 
-.recent-resi {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
-  margin: -4px 0 18px;
-  font-size: 12px;
-  color: var(--muted);
+.order-track-panel .tracking-header {
+  padding-bottom: 14px;
 }
 
-.recent-resi button {
-  border: 1px dashed var(--primary);
-  background: var(--primary-light);
-  color: var(--primary);
-  border-radius: 4px;
-  padding: 4px 10px;
+.order-track-panel .tracking-header h2 {
+  font-size: 17px;
+}
+
+.order-track-panel .tracking-route {
+  padding: 14px 0;
+}
+
+.order-track-panel .stepper {
+  margin: 10px 0 24px;
+}
+
+.order-track-panel .demo-note {
   font-size: 11px;
 }
 
-.track-error {
-  max-width: 720px;
-}
-
-.tracking-result {
-  max-width: 900px;
+.track-done {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: #1b8a68;
+  font-size: 12px;
+  font-weight: 700;
 }
 
 .tracking-header {
@@ -2170,7 +2168,7 @@ p {
     background: white;
     border-top: 1px solid var(--border);
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(3, 1fr);
     padding-bottom: env(safe-area-inset-bottom);
     box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.06);
   }
@@ -2218,13 +2216,13 @@ p {
   .overlay { align-items: center; justify-content: center; }
   .detail-modal { width: calc(100% - 20px); max-height: calc(100vh - 20px); }
 
-  .header-link.track-link { display: none; }
   .form-modal { width: calc(100% - 20px); padding: 20px; max-height: calc(100vh - 20px); }
   .modal-actions-row { flex-direction: column-reverse; }
   .address-card-head { gap: 6px; }
 
-  .track-search { flex-direction: column; }
-  .track-search .btn-primary { width: 100%; }
+  .order-track-wrap { padding: 14px 12px 16px; }
+  .order-actions { width: 100%; }
+  .order-track-panel .tracking-footer { gap: 10px; }
 
   .footer-grid { grid-template-columns: 1fr; }
 }

@@ -63,13 +63,11 @@ export function getStage(order) {
   return Math.min(stages.length - 1, Math.floor(Math.max(0, elapsed) / STAGE_MS) + (order.stageOffset || 0))
 }
 
-/** Lacak pesanan yang ada di localStorage, atau resi acak sebagai demo. */
-export async function trackShipment(resi, orders = []) {
-  await delay(450)
-
+/** Susun data lacak untuk pesanan yang ada, atau resi acak sebagai demo. */
+export function buildTrackingResult(resi, orders = []) {
   const trimmed = String(resi || '').trim().toUpperCase()
   if (!trimmed) {
-    throw new Error('Masukkan nomor resi atau ID pesanan terlebih dahulu.')
+    throw new Error('Nomor resi pesanan belum tersedia.')
   }
 
   const order = orders.find(
@@ -122,4 +120,10 @@ export async function trackShipment(resi, orders = []) {
       time: formatTime(start + index * 60 * 60 * 1000),
     })),
   }
+}
+
+/** Versi async dipakai jika nanti lacak diambil dari API asli. */
+export async function trackShipment(resi, orders = []) {
+  await delay(450)
+  return buildTrackingResult(resi, orders)
 }

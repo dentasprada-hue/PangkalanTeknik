@@ -1,6 +1,6 @@
-import { LayoutGrid, Mail, MapPin, Phone, Wrench } from 'lucide-react'
+import { LayoutGrid, Mail, MapPin, Phone, ReceiptText, Wrench } from 'lucide-react'
 
-export default function Footer({ onTrack, onShop }) {
+export default function Footer({ onOrders, onShop }) {
   return (
     <footer className="site-footer">
       <div className="container footer-grid">
@@ -14,7 +14,7 @@ export default function Footer({ onTrack, onShop }) {
         <div>
           <h4>Belanja</h4>
           <button onClick={onShop}><LayoutGrid size={13} /> Semua Produk</button>
-          <button onClick={onTrack}><MapPin size={13} /> Lacak Pesanan</button>
+          <button onClick={onOrders}><ReceiptText size={13} /> Pesanan Saya</button>
         </div>
         <div>
           <h4>Kontak</h4>

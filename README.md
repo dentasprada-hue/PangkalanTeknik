@@ -10,7 +10,7 @@ Website jualan sparepart bus & truk untuk usaha **Pangkalan Teknik**. Alurnya te
 - 📍 **Lokasi**: tombol **Gunakan Lokasi Saya** mengambil titik asli user, mengisi wilayah sekitar otomatis, dan menampilkan pratinjau peta dengan pin. Detail alamat (nomor rumah/patokan) tetap wajib diisi manual. Alamat tersimpan per akun dan tampil di header ("Dikirim ke ...").
 - 💳 **Checkout**: alamat dari akun, pilih ekspedisi (JNE / J&T / SiCepat), pilih pembayaran (Transfer, QRIS, COD).
 - 📦 **Pesanan Saya**: riwayat pesanan tersimpan di Supabase dan terpisah otomatis per akun (RLS).
-- 📍 **Lacak Paket**: input resi/ID pesanan, timeline perjalanan paket, progress bar, dan tombol **Simulasikan Update Status**.
+- 📍 **Lacak per Pesanan**: tombol **Lacak Paket** di tiap kartu pesanan membuka rute, progress, riwayat perjalanan, dan tombol **Simulasikan Update Status** langsung di halaman Pesanan — tanpa halaman lacak terpisah.
 - 📱 **Responsif**: navigasi bawah khusus mobile, grid produk 2 kolom di HP, tanpa horizontal scroll/swipe.
 - 🖼️ **Foto produk asli**: 10 foto stok disimpan lokal di `public/images/` (kredit ada di [`docs/PHOTO-CREDITS.md`](docs/PHOTO-CREDITS.md)).
 - 🔧 **Ikon SVG**: semua ikon UI memakai `lucide-react`, bukan emoji.
@@ -54,14 +54,16 @@ Alur akun:
 
 ## Cara kerja fitur lacak paket
 
-Fitur lacak berjalan dalam **mode simulasi**:
+Fitur lacak berjalan dalam **mode simulasi** dan diakses dari **Pesanan Saya**:
 
 - Setiap pesanan baru otomatis mendapat nomor resi.
+- Tekan **Lacak Paket** pada kartu pesanan untuk membuka panel lacak di tempat itu saja.
 - Status naik satu tahap setiap ~12 detik sejak pesanan dibuat: **Dibuat → Dikemas → Diterima Kurir → Dalam Perjalanan → Sampai Tujuan**.
 - Tombol **Simulasikan Update Status** mempercepat simulasi tanpa menunggu.
 - Data pesanan disimpan di Supabase, jadi tetap ada saat refresh dan bisa diakses dari perangkat lain dengan akun yang sama.
+- Tidak ada halaman atau menu **Lacak Paket** terpisah.
 
-Logika simulasi ada di `src/services/trackingApi.js`. Komponen React hanya memanggil `trackShipment(resi, orders)`, sehingga nanti bisa diganti ke API asli tanpa mengubah tampilan.
+Logika simulasi ada di `src/services/trackingApi.js`. Panel inline memakai `buildTrackingResult(resi, orders)` untuk langsung merender data pesanan, sedangkan `trackShipment(resi, orders)` tetap disediakan sebagai versi async kalau nanti diganti API asli. Tampilannya ada di `src/components/OrderTracking.jsx`.
 
 Detail riset API tracking asli (dan alasan kenapa tetap pakai simulasi) ada di [`docs/API-TRACKING.md`](docs/API-TRACKING.md).
 
@@ -81,8 +83,8 @@ src/
   components/
     Header.jsx, CategoryBar.jsx, Banner.jsx
     ProductGrid.jsx, ProductCard.jsx, ProductDetail.jsx
-    CartDrawer.jsx, Checkout.jsx, Orders.jsx
-    Tracking.jsx, BottomNav.jsx, Footer.jsx
+    CartDrawer.jsx, Checkout.jsx, Orders.jsx, OrderTracking.jsx
+    BottomNav.jsx, Footer.jsx
     AuthModal.jsx, ProfileModal.jsx, LocationMap.jsx
 supabase/migrations/0001_init.sql # schema + RLS + seed produk
 docs/API-TRACKING.md      # perbandingan API tracking + cara pasang

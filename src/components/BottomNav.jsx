@@ -1,10 +1,9 @@
-import { ClipboardList, House, MapPin, ShoppingCart } from 'lucide-react'
+import { ClipboardList, House, ShoppingCart } from 'lucide-react'
 
 const items = [
   { id: 'home', label: 'Beranda', Icon: House },
   { id: 'cart', label: 'Keranjang', Icon: ShoppingCart },
   { id: 'orders', label: 'Pesanan', Icon: ClipboardList },
-  { id: 'track', label: 'Lacak', Icon: MapPin },
 ]
 
 export default function BottomNav({ page, onNavigate, onCart, cartCount }) {

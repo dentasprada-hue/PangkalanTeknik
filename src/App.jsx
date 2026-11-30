@@ -12,7 +12,6 @@ import Orders from './components/Orders.jsx'
 import ProductDetail from './components/ProductDetail.jsx'
 import ProductGrid from './components/ProductGrid.jsx'
 import ProfileModal from './components/ProfileModal.jsx'
-import Tracking from './components/Tracking.jsx'
 import { categories, products as fallbackProducts } from './data/products.js'
 import { supabase } from './lib/supabase.js'
 import {
@@ -57,7 +56,6 @@ export default function App() {
   const [cart, setCart] = useState(() => readStorage(CART_KEY, []))
   const [cartOpen, setCartOpen] = useState(false)
   const [detail, setDetail] = useState(null)
-  const [trackResi, setTrackResi] = useState('')
   const [toast, setToast] = useState('')
 
   const toastTimer = useRef(null)
@@ -314,17 +312,12 @@ export default function App() {
       setOrders((current) => [order, ...current])
       setCart([])
       navigate('orders')
-      showToast('Pesanan berhasil dibuat! Lacak paketmu di sini.')
+      showToast('Pesanan berhasil dibuat! Lacak paketmu di Pesanan Saya.')
     } catch (err) {
       showToast('Gagal membuat pesanan: ' + err.message)
     } finally {
       setSubmitting(false)
     }
-  }
-
-  const openTracking = (resi = '') => {
-    setTrackResi(resi)
-    navigate('track')
   }
 
   const advanceOrder = async (id) => {
@@ -365,7 +358,10 @@ export default function App() {
 
       {page === 'home' && (
         <>
-          <Banner onAction={() => document.getElementById('produk')?.scrollIntoView({ behavior: 'smooth' })} />
+          <Banner
+            onAction={() => document.getElementById('produk')?.scrollIntoView({ behavior: 'smooth' })}
+            onOrders={() => navigate('orders')}
+          />
           <div className="container highlights">
             <div className="highlight-item"><BadgeCheck className="highlight-icon" size={26} /><div><strong>100% Original</strong><small>Sparepart ber garansi</small></div></div>
             <div className="highlight-item"><Truck className="highlight-icon" size={26} /><div><strong>Kirim Cepat</strong><small>Se-Jabodetabek &amp; luar kota</small></div></div>
@@ -413,22 +409,13 @@ export default function App() {
           orders={orders}
           loading={ordersLoading}
           user={user}
-          onTrack={openTracking}
+          onAdvance={advanceOrder}
           onShop={() => navigate('home')}
           onLogin={() => setAuthOpen(true)}
         />
       )}
 
-      {page === 'track' && (
-        <Tracking
-          initialResi={trackResi}
-          orders={orders}
-          onAdvance={advanceOrder}
-          onShop={() => navigate('home')}
-        />
-      )}
-
-      <Footer onTrack={() => openTracking('')} onShop={() => navigate('home')} />
+      <Footer onOrders={() => navigate('orders')} onShop={() => navigate('home')} />
 
       <BottomNav
         page={page}

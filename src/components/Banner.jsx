@@ -21,14 +21,15 @@ const slides = [
   {
     eyebrow: 'LAKAC PAKET',
     title: 'Pesanan Mudah Dilacak',
-    subtitle: 'Cek posisi paketmu kapan saja lewat halaman Lacak Paket.',
-    action: 'Lacak Sekarang',
+    subtitle: 'Cek posisi paketmu langsung dari menu Pesanan Saya.',
+    action: 'Lihat Pesanan',
+    target: 'orders',
     Icon: Truck,
     bg: 'linear-gradient(120deg, #93c5fd 0%, #3b82f6 55%, #1d4ed8 100%)',
   },
 ]
 
-export default function Banner({ onAction }) {
+export default function Banner({ onAction, onOrders }) {
   const [active, setActive] = useState(0)
 
   useEffect(() => {
@@ -45,7 +46,7 @@ export default function Banner({ onAction }) {
         <span className="hero-eyebrow">{slide.eyebrow}</span>
         <h1>{slide.title}</h1>
         <p>{slide.subtitle}</p>
-        <button className="hero-cta" onClick={onAction}>{slide.action}</button>
+        <button className="hero-cta" onClick={slide.target === 'orders' ? onOrders : onAction}>{slide.action}</button>
       </div>
       <div className="hero-art" aria-hidden="true">
         <SlideIcon size={150} strokeWidth={1.35} />

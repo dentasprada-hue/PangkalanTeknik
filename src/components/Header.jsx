@@ -56,10 +56,6 @@ export default function Header({
             <ReceiptText size={22} strokeWidth={1.8} />
             <span>Pesanan</span>
           </button>
-          <button className={`header-link track-link ${page === 'track' ? 'active' : ''}`} onClick={() => onNavigate('track')}>
-            <MapPin size={22} strokeWidth={1.8} />
-            <span>Lacak Paket</span>
-          </button>
           <button className="cart-button" onClick={onCart} aria-label="Buka keranjang">
             <ShoppingCart size={24} strokeWidth={1.8} />
             {cartCount > 0 && <span className="cart-count">{cartCount}</span>}

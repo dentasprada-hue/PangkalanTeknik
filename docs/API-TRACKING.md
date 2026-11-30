@@ -68,7 +68,7 @@ export async function trackShipment(resi) {
   if (!response.ok) throw new Error('Gagal melacak paket')
   const data = await response.json()
 
-  // Ubah bentuk respons provider ke bentuk yang dipakai komponen Tracking.jsx:
+  // Ubah bentuk respons provider ke bentuk yang dipakai panel OrderTracking.jsx:
   return {
     resi,
     courier: data.courier_name,
@@ -87,4 +87,4 @@ export async function trackShipment(resi) {
 }
 ```
 
-Dengan begitu, tampilan `Tracking.jsx` tidak perlu diubah.
+Dengan begitu, panel lacak di `OrderTracking.jsx` tidak perlu diubah.
