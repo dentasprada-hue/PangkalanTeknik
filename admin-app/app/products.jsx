@@ -10,7 +10,7 @@ import {
   View,
 } from 'react-native'
 import Icon from '../src/components/Icon.jsx'
-import { useFocusEffect, useRouter } from 'expo-router'
+import { useFocusEffect, useLocalSearchParams, useRouter } from 'expo-router'
 import Field from '../src/components/Field.jsx'
 import Screen from '../src/components/Screen.jsx'
 import { rupiah } from '../src/lib/format.js'
@@ -19,6 +19,8 @@ import { deleteProduct, listProducts, toggleProductActive } from '../src/service
 
 export default function ProductsScreen() {
   const router = useRouter()
+  const params = useLocalSearchParams()
+  const lowOnly = String(params.low || '') === '1'
   const [products, setProducts] = useState([])
   const [search, setSearch] = useState('')
   const [loading, setLoading] = useState(true)
@@ -69,10 +71,18 @@ export default function ProductsScreen() {
     }
   }
 
+  const visibleProducts = lowOnly
+    ? products.filter((item) => Number(item.stock) <= 5)
+    : products
+
   return (
     <Screen
-      title="Produk"
-      subtitle="Ubah harga, stok, foto, dan status tampilan produk."
+      title={lowOnly ? 'Stok Menipis' : 'Produk'}
+      subtitle={
+        lowOnly
+          ? 'Produk dengan stok 5 atau kurang.'
+          : 'Ubah harga, stok, foto, dan status tampilan produk.'
+      }
       action={
         <Pressable style={styles.addButton} onPress={() => router.push('/product-form')}>
           <Icon name="plus" size={17} color="#ffffff" />
@@ -81,6 +91,15 @@ export default function ProductsScreen() {
       }
       refreshControl={<RefreshControl refreshing={loading} onRefresh={load} colors={[colors.primary]} />}
     >
+      {lowOnly ? (
+        <Pressable style={ui.card} onPress={() => router.push('/products')}>
+          <Text style={ui.hint}>
+            Menampilkan stok ≤ 5. {' '}
+            <Text style={styles.linkText}>Lihat semua produk</Text>
+          </Text>
+        </Pressable>
+      ) : null}
+
       <Field
         placeholder="Cari nama, kategori, atau badge..."
         value={search}
@@ -88,9 +107,9 @@ export default function ProductsScreen() {
         autoCapitalize="none"
       />
       {error ? <Text style={ui.error}>{error}</Text> : null}
-      {loading && products.length === 0 ? <ActivityIndicator color={colors.primary} /> : null}
+      {loading && visibleProducts.length === 0 ? <ActivityIndicator color={colors.primary} /> : null}
 
-      {products.map((product) => (
+      {visibleProducts.map((product) => (
         <View style={ui.card} key={product.id}>
           <View style={styles.row}>
             {product.image_url ? (
@@ -126,7 +145,7 @@ export default function ProductsScreen() {
         </View>
       ))}
 
-      {!loading && products.length === 0 ? (
+      {!loading && visibleProducts.length === 0 ? (
         <View style={ui.card}>
           <Text style={ui.subtitle}>Tidak ada produk yang cocok.</Text>
         </View>
@@ -136,6 +155,10 @@ export default function ProductsScreen() {
 }
 
 const styles = StyleSheet.create({
+  linkText: {
+    color: colors.primary,
+    fontWeight: '800',
+  },
   addButton: {
     flexDirection: 'row',
     alignItems: 'center',

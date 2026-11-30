@@ -8,33 +8,6 @@ import { rupiah } from '../src/lib/format.js'
 import { colors, ui } from '../src/lib/theme.js'
 import { getDashboardStats } from '../src/services/adminApi.js'
 
-const QUICK_ACTIONS = [
-  {
-    icon: 'plus-circle',
-    title: 'Tambah produk',
-    note: 'Foto, harga, dan stok',
-    route: '/product-form',
-  },
-  {
-    icon: 'list',
-    title: 'Kelola produk',
-    note: 'Ubah harga & status aktif',
-    route: '/products',
-  },
-  {
-    icon: 'truck',
-    title: 'Kelola pesanan',
-    note: 'Resi dan status pengiriman',
-    route: '/orders',
-  },
-  {
-    icon: 'user',
-    title: 'Akun admin',
-    note: 'Profil dan keluar akun',
-    route: '/account',
-  },
-]
-
 const NAV_ITEMS = [
   { icon: 'grid', label: 'Beranda', route: '/dashboard' },
   { icon: 'box', label: 'Produk', route: '/products' },
@@ -101,29 +74,34 @@ export default function DashboardScreen() {
           </View>
 
           <View style={styles.statGrid}>
-            <StatCard label="Produk" value={stats.products} note={`${stats.activeProducts} aktif`} icon="box" />
-            <StatCard label="Pesanan" value={stats.orders} note={`${stats.inProgress} berjalan`} icon="package" />
-            <StatCard label="Stok menipis" value={stats.lowStock} note="Stok ≤ 5" icon="alert-triangle" />
-            <StatCard label="Omzet" value={rupiah(stats.revenue)} note="Semua pesanan" icon="trending-up" />
-          </View>
-
-          <View>
-            <Text style={styles.cardTitle}>Aksi Cepat</Text>
-            <Text style={ui.hint}>Paling sering dipakai sehari-hari</Text>
-          </View>
-
-          <View style={styles.quickGrid}>
-            {QUICK_ACTIONS.map((item) => (
-              <QuickTile key={item.route} {...item} onPress={() => router.push(item.route)} />
-            ))}
-          </View>
-
-          <View style={styles.infoBox}>
-            <Icon name="info" size={16} color={colors.primaryDark} />
-            <Text style={styles.infoText}>
-              Status pesanan dari APK langsung tampil di website pelanggan. Belum ada API ekspedisi,
-              jadi update dilakukan manual dengan fallback otomatis.
-            </Text>
+            <StatCard
+              label="Produk"
+              value={stats.products}
+              note={`${stats.activeProducts} aktif`}
+              icon="box"
+              onPress={() => router.push('/products')}
+            />
+            <StatCard
+              label="Pesanan"
+              value={stats.orders}
+              note={`${stats.inProgress} berjalan`}
+              icon="package"
+              onPress={() => router.push('/orders')}
+            />
+            <StatCard
+              label="Stok menipis"
+              value={stats.lowStock}
+              note="Stok ≤ 5"
+              icon="alert-triangle"
+              onPress={() => router.push('/products?low=1')}
+            />
+            <StatCard
+              label="Omzet"
+              value={rupiah(stats.revenue)}
+              note="Semua pesanan"
+              icon="trending-up"
+              onPress={() => router.push('/orders')}
+            />
           </View>
         </>
       ) : null}
@@ -131,30 +109,18 @@ export default function DashboardScreen() {
   )
 }
 
-function StatCard({ label, value, note, icon }) {
+function StatCard({ label, value, note, icon, onPress }) {
   return (
-    <View style={styles.statCard}>
-      <View style={styles.statIcon}>
-        <Icon name={icon} size={18} color={colors.primary} />
+    <Pressable style={styles.statCard} activeOpacity={0.8} onPress={onPress}>
+      <View style={styles.statTop}>
+        <View style={styles.statIcon}>
+          <Icon name={icon} size={18} color={colors.primary} />
+        </View>
+        <Icon name="chevron-right" size={16} color={colors.muted} />
       </View>
       <Text style={styles.statValue}>{value}</Text>
       <Text style={styles.statLabel}>{label}</Text>
       <Text style={ui.hint}>{note}</Text>
-    </View>
-  )
-}
-
-function QuickTile({ icon, title, note, onPress }) {
-  return (
-    <Pressable style={styles.quickTile} activeOpacity={0.85} onPress={onPress}>
-      <View style={styles.quickIcon}>
-        <Icon name={icon} size={20} color={colors.primary} />
-      </View>
-      <Text style={styles.quickTitle}>{title}</Text>
-      <Text style={ui.hint}>{note}</Text>
-      <View style={styles.quickArrow}>
-        <Icon name="chevron-right" size={15} color={colors.primary} />
-      </View>
     </Pressable>
   )
 }
@@ -263,6 +229,11 @@ const styles = StyleSheet.create({
     shadowRadius: 8,
     elevation: 2,
   },
+  statTop: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+  },
   statIcon: {
     width: 34,
     height: 34,
@@ -281,63 +252,6 @@ const styles = StyleSheet.create({
     fontSize: 13,
     fontWeight: '700',
     color: colors.ink,
-  },
-  cardTitle: {
-    fontSize: 16,
-    fontWeight: '800',
-    color: colors.ink,
-    marginBottom: 2,
-  },
-  quickGrid: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    gap: 12,
-  },
-  quickTile: {
-    width: '47%',
-    minHeight: 124,
-    backgroundColor: colors.surface,
-    borderWidth: 1,
-    borderColor: colors.border,
-    borderRadius: 18,
-    padding: 14,
-    gap: 6,
-    shadowColor: colors.ink,
-    shadowOpacity: 0.04,
-    shadowRadius: 8,
-    elevation: 2,
-  },
-  quickIcon: {
-    width: 40,
-    height: 40,
-    borderRadius: 12,
-    backgroundColor: colors.primarySoft,
-    alignItems: 'center',
-    justifyContent: 'center',
-    marginBottom: 2,
-  },
-  quickTitle: {
-    fontSize: 14,
-    fontWeight: '800',
-    color: colors.ink,
-  },
-  quickArrow: {
-    position: 'absolute',
-    right: 12,
-    top: 16,
-  },
-  infoBox: {
-    flexDirection: 'row',
-    gap: 8,
-    backgroundColor: colors.primarySoft,
-    borderRadius: 14,
-    padding: 12,
-  },
-  infoText: {
-    flex: 1,
-    color: colors.primaryDark,
-    fontSize: 12,
-    lineHeight: 18,
   },
   bottomBar: {
     flexDirection: 'row',
