@@ -14,9 +14,17 @@ export function AuthProvider({ children }) {
   useEffect(() => {
     let active = true
 
-    supabase.auth.getSession().then(({ data }) => {
-      if (active) setSession(data.session || null)
-    })
+    supabase.auth
+      .getSession()
+      .then(({ data }) => {
+        if (active) setSession(data.session || null)
+      })
+      .catch((err) => {
+        if (active) {
+          setError(err.message || 'Gagal memuat sesi.')
+          setSession(null)
+        }
+      })
 
     const { data } = supabase.auth.onAuthStateChange((_event, nextSession) => {
       if (active) setSession(nextSession)
