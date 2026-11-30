@@ -101,7 +101,8 @@ Website sudah otomatis di-deploy oleh GitHub Actions setiap kali ada push ke `ma
 
 - Source GitHub Pages harus diset ke **GitHub Actions** (repo → **Settings → Pages → Build and deployment → Source**).
 - Workflow-nya ada di `.github/workflows/deploy.yml`.
-- `vite.config.js` sudah memakai `base: '/PangkalanTeknik/'` agar path asset benar di URL `https://dentasprada-hue.github.io/PangkalanTeknik/`.
+- `vite.config.js` otomatis memakai `base: '/PangkalanTeknik/'` di GitHub Pages dan `base: '/'` di Vercel (terdeteksi dari env `VERCEL`). Bisa ditimpa dengan `VITE_BASE_PATH`.
+- Untuk Vercel, import repo ini dengan framework Vite, build command `npm run build`, output directory `dist`, lalu isi env `VITE_SUPABASE_URL` dan `VITE_SUPABASE_PUBLISHABLE_KEY`.
 
 Untuk cek manual: jalankan `npm run build`, lalu lihat hasil di folder `dist`.
 
