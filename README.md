@@ -73,9 +73,13 @@ Ini adalah **demo front-end**. Untuk operasional usaha sehari-hari, tambahkan:
 
 ## Deploy gratis ke GitHub Pages
 
-1. Di `vite.config.js`, aktifkan baris `base: '/PangkalanTeknik/'` (petunjuk ada di dalam file).
-2. Jalankan `npm run build`.
-3. Di GitHub repo → **Settings → Pages → Deploy from a branch** → pilih `main` / folder `root` (atau gunakan GitHub Actions).
+Website sudah otomatis di-deploy oleh GitHub Actions setiap kali ada push ke `main`.
+
+- Source GitHub Pages harus diset ke **GitHub Actions** (repo → **Settings → Pages → Build and deployment → Source**).
+- Workflow-nya ada di `.github/workflows/deploy.yml`.
+- `vite.config.js` sudah memakai `base: '/PangkalanTeknik/'` agar path asset benar di URL `https://dentasprada-hue.github.io/PangkalanTeknik/`.
+
+Untuk cek manual: jalankan `npm run build`, lalu lihat hasil di folder `dist`.
 
 ## Push ke GitHub
 
