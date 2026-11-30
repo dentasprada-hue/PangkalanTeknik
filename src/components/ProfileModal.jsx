@@ -1,7 +1,8 @@
 import { useState } from 'react'
 import { LocateFixed, LogOut, MapPin, ShieldCheck, X } from 'lucide-react'
-import { getMapEmbedUrl, reverseGeocode } from '../services/locationApi.js'
+import { reverseGeocode } from '../services/locationApi.js'
 import { profileToForm } from '../utils/profile.js'
+import LocationMap from './LocationMap.jsx'
 
 export default function ProfileModal({ profile, email, onSave, onLogout, onClose, required }) {
   const [form, setForm] = useState(() => profileToForm(profile))
@@ -84,7 +85,7 @@ export default function ProfileModal({ profile, email, onSave, onLogout, onClose
     }
   }
 
-  const mapUrl = getMapEmbedUrl(form.latitude, form.longitude)
+  const hasPin = form.latitude !== '' && form.longitude !== ''
 
   return (
     <div className="overlay" onClick={onClose}>
@@ -125,14 +126,9 @@ export default function ProfileModal({ profile, email, onSave, onLogout, onClose
               <small>Titik lokasi otomatis terisi. Detail alamat tetap kamu isi sendiri.</small>
             </div>
 
-            {mapUrl && (
+            {hasPin && (
               <div className="location-map full">
-                <iframe
-                  title="Peta titik lokasi saat ini"
-                  src={mapUrl}
-                  loading="lazy"
-                  referrerPolicy="no-referrer-when-downgrade"
-                />
+                <LocationMap latitude={form.latitude} longitude={form.longitude} />
                 <span>
                   <MapPin size={13} /> Titik tersimpan: {Number(form.latitude).toFixed(5)}, {Number(form.longitude).toFixed(5)}
                 </span>

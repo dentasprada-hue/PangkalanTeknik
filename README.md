@@ -7,7 +7,7 @@ Website jualan sparepart bus & truk untuk usaha **Pangkalan Teknik**. Alurnya te
 - 🏠 **Beranda**: banner promo, kategori, pencarian, pengurutan, 10 produk sparepart bus.
 - 🛒 **Keranjang**: tambah/kurangi/hapus item, subtitle otomatis.
 - 🔐 **Akun**: login/register pakai Gmail/email yang dipakai sehari-hari, langsung masuk tanpa verifikasi email. Password bisa ditampilkan/disembunyikan. Checkout hanya bisa setelah nama, HP, alamat, detail alamat, dan kota terisi.
-- 📍 **Lokasi**: tombol **Gunakan Lokasi Saya** mengambil titik asli user, mengisi wilayah sekitar otomatis, dan menampilkan peta. Detail alamat (nomor rumah/patokan) tetap wajib diisi manual. Alamat tersimpan per akun dan tampil di header ("Dikirim ke ...").
+- 📍 **Lokasi**: tombol **Gunakan Lokasi Saya** mengambil titik asli user, mengisi wilayah sekitar otomatis, dan menampilkan pratinjau peta dengan pin. Detail alamat (nomor rumah/patokan) tetap wajib diisi manual. Alamat tersimpan per akun dan tampil di header ("Dikirim ke ...").
 - 💳 **Checkout**: alamat dari akun, pilih ekspedisi (JNE / J&T / SiCepat), pilih pembayaran (Transfer, QRIS, COD).
 - 📦 **Pesanan Saya**: riwayat pesanan tersimpan di Supabase dan terpisah otomatis per akun (RLS).
 - 📍 **Lacak Paket**: input resi/ID pesanan, timeline perjalanan paket, progress bar, dan tombol **Simulasikan Update Status**.
@@ -73,7 +73,7 @@ src/
   styles.css              # seluruh styling (tema biru)
   lib/supabase.js         # client Supabase (publishable key)
   services/storeApi.js    # query products/profiles/orders ke Supabase
-  services/locationApi.js # reverse geocode + embed peta tanpa API key
+  services/locationApi.js # reverse geocode + ubin peta pratinjau tanpa API key
   services/trackingApi.js # API lacak paket (simulasi, siap diganti API asli)
   utils/format.js         # format rupiah, tanggal, ID & resi
   utils/profile.js        # validasi kelengkapan profil
@@ -83,7 +83,7 @@ src/
     ProductGrid.jsx, ProductCard.jsx, ProductDetail.jsx
     CartDrawer.jsx, Checkout.jsx, Orders.jsx
     Tracking.jsx, BottomNav.jsx, Footer.jsx
-    AuthModal.jsx, ProfileModal.jsx
+    AuthModal.jsx, ProfileModal.jsx, LocationMap.jsx
 supabase/migrations/0001_init.sql # schema + RLS + seed produk
 docs/API-TRACKING.md      # perbandingan API tracking + cara pasang
 docs/PHOTO-CREDITS.md     # sumber foto produk (Pexels)
